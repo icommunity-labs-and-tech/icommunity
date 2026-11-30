@@ -14,7 +14,7 @@ import ComplianceGuide from "@/components/ComplianceGuide";
 const texts = {
   en: {
     seoTitle: "Blockchain Resources & Guides",
-    seoDesc: "Practical guides on blockchain use cases, payment tokenization and real estate tokenization from the iCommunity team.",
+    seoDesc: "iBS API tutorials and practical guides to blockchain evidence, timestamping, audit workflows, KYC/KYB and enterprise digital trust from iCommunity.",
     kicker: "Traceable evidence",
     h1: "Resources",
     sub: "Practical guides on blockchain, tokenization and digital trust, written by the team that builds the infrastructure.",
@@ -23,7 +23,7 @@ const texts = {
   },
   es: {
     seoTitle: "Recursos y guías blockchain",
-    seoDesc: "Guías prácticas sobre casos de uso de blockchain, tokenización de pagos y tokenización inmobiliaria, por el equipo de iCommunity.",
+    seoDesc: "Tutoriales de la API iBS y guías de evidencia blockchain, sellado de tiempo, auditoría, KYC/KYB e infraestructura de confianza digital de iCommunity.",
     kicker: "Evidencia trazable",
     h1: "Recursos",
     sub: "Guías prácticas sobre blockchain, tokenización y confianza digital, escritas por el equipo que construye la infraestructura.",
@@ -99,7 +99,7 @@ const Recursos = () => {
               <article key={a.slug} className="ic-card flex flex-col gap-4">
                 <div className="flex items-center gap-3 text-xs">
                   <span className="font-mono uppercase tracking-widest text-primary/80">{a.category[lang]}</span>
-                  <span className="text-muted-foreground/60">{formatDate(a.date, lang)}</span>
+                  {a.date && <span className="text-muted-foreground/60">{formatDate(a.date, lang)}</span>}
                 </div>
                 <h2 className="text-lg font-semibold text-foreground leading-snug">
                   <Link to={`/recursos/${a.slug}`} className="hover:text-primary transition-colors">

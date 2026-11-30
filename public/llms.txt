@@ -20,6 +20,7 @@ CertyPass, Privaro, Certyfile and Musicdibs are distinct products presented on t
 
 ## Products and verified documentation
 
+- [Official iBS v2 documentation](https://api.icommunitylabs.com/v2/docs): Primary iBS API reference. OpenAPI 3.1.0, API version 2.0.0, server https://api.icommunitylabs.com/v2, JWT Bearer authentication. POST /evidences accepts multipart/form-data with required title and optional files array, text and signatures IDs; 201 returns id and link, with asynchronous certification. GET /evidences and /evidences/{id} retrieve evidence and available certification hash (string), network, timestamp, mirrors and checker/block explorer links. GET /events and /events/{id} retrieve historical webhook events; lists use cursor pagination. POST /signatures creates KYC/KYB flows and returns signature_id and a URL. POST /signatures/identity uses existing identity sources only for specifically enabled accounts (403 otherwise); GET /signatures/{id}/evidences lists linked evidence. Documented webhooks: evidence.certified, signature.verification.success, signature.verification.failed. No supported networks, storage policy, webhook signing scheme or qualified timestamp status is implied. Scalar @local client links are intentionally omitted.
 - [CertyPass](https://certypass.com/): Digital Product Passport for product traceability and verifiable product records in the context of ESPR requirements.
 - [Privaro](https://privaro.ai/): Privacy and data governance for AI, anonymization of sensitive data and traceable evidence.
 - [Privaro documentation](https://privaro.ai/docs): Official documentation for Privaro's PII detection API and LLM proxy; not iBS API documentation.
@@ -30,6 +31,11 @@ CertyPass, Privaro, Certyfile and Musicdibs are distinct products presented on t
 ## Resources
 
 - [Resources and guides](https://icommunity.io/recursos): Existing educational guides on blockchain evidence and enterprise use cases.
+- [Certify files and text with iBS](https://icommunity.io/recursos/certificar-archivos-texto-api-blockchain): Actual v2 tutorial with inert placeholder curl examples, multipart creation and polling; no live calls.
+- [Blockchain vs qualified timestamping](https://icommunity.io/recursos/sellado-blockchain-vs-cualificado): Technical distinctions and verified official European Commission guidance; no legal conclusions or iBS qualified-status claims.
+- [Asynchronous evidence workflows](https://icommunity.io/recursos/flujos-evidencia-auditoria-asincrona): Audit-ready context, evidence.certified and historical events; no delivery or timing guarantees.
+- [KYC/KYB and evidence](https://icommunity.io/recursos/kyc-kyb-vincular-identidad-evidencia): Signature flows, linked evidence and verification events; existing-identity endpoint explicitly restricted.
+- [Enterprise blockchain in Spain: evaluation guide](https://icommunity.io/recursos/infraestructura-blockchain-espana-evaluacion): Neutral BaaS versus digital trust criteria, governance and integration questions; no competitor rankings.
 - [Blockchain use cases for business](https://icommunity.io/recursos/casos-de-uso-blockchain): Practical guide — traceability, payment tokenization, IP & royalties, real estate, public sector.
 - [Blockchain payment tokenization](https://icommunity.io/recursos/tokenizacion-de-pagos): How payment tokenization works on blockchain, benefits and regulatory considerations.
 - [Real estate tokenization](https://icommunity.io/recursos/tokenizacion-inmobiliaria): How to tokenize a real estate asset — process, benefits, MiCA and Spanish regulation.

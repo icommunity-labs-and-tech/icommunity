@@ -44,9 +44,10 @@ export const articleSchema = (opts: {
   path: string;
   headline: string;
   description: string;
-  date: string;
+  date?: string;
   lang: string;
   section: string;
+  sources?: string[];
 }): JsonLd => ({
   "@context": "https://schema.org",
   "@type": "Article",
@@ -54,8 +55,8 @@ export const articleSchema = (opts: {
   mainEntityOfPage: `${BASE_URL}${opts.path}`,
   headline: opts.headline,
   description: opts.description,
-  datePublished: opts.date,
-  dateModified: opts.date,
+  ...(opts.date ? { datePublished: opts.date, dateModified: opts.date } : {}),
+  ...(opts.sources?.length ? { citation: opts.sources } : {}),
   inLanguage: inLang(opts.lang),
   articleSection: opts.section,
   image: `${BASE_URL}/logo.png`,

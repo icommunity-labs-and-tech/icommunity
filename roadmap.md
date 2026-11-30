@@ -13,3 +13,11 @@
 - [x] Resolve BaaS legacy conflict; integrate contextual links, sitemap, equivalent prerender, llms and stable iBS entity URL.
 - [x] Validate policy tests, routes, generated HTML and bilingual desktop/mobile flows; document actual results and unresolved facts.
 - [x] Stop after Phase 2 without publishing/deploying or starting Phase 3.
+
+# GEO Phase 3
+
+- [x] Audit overlap and confirm documentation/legal source availability.
+- [x] Add five differentiated bilingual static guides and documented placeholder examples; integrate landings and schemas.
+- [x] Update sitemap, equivalent prerender, llms and accessible resource navigation.
+- [x] Validate tests, static HTML, links and bilingual mobile/desktop flows; document limitations in GEO_PHASE_3_REVIEW.md.
+- [x] Stop for owner review without publishing or deploying.

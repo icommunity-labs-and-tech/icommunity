@@ -13,7 +13,7 @@ const entries = [
   ...STATIC_ROUTES.map((r) => ({ loc: canonicalUrl(r.path), changefreq: r.changefreq, priority: r.priority })),
   ...articles.map((a) => ({
     loc: canonicalUrl(`/recursos/${a.slug}`),
-    lastmod: a.date,
+    ...(a.date ? { lastmod: a.date } : {}),
     changefreq: "monthly",
     priority: "0.6",
   })),

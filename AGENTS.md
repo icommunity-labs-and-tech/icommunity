@@ -16,3 +16,5 @@
 
 - GEO landing content and intent live in `src/content/trustLandings.ts`; one `TrustLandingPage` renders them, with matching static output and WebPage/Breadcrumb schemas referencing the single iBS entity. Why: keep factual bilingual content equivalent across runtime and prerender without duplicate product entities or FAQ rich-result claims.
 - The canonical `/blockchain-as-a-service` page owns the former legacy root; its old English alias redirects internally while existing child redirects and news paths remain unchanged. Why: retain category URL equity without swallowing distinct historical content.
+- Evergreen iBS resources extend the existing static articles registry with optional dates, code blocks, source links and landing links; runtime and prerender use the same Article schema builder. Why: preserve bilingual CMS-independent guides without invented publication dates or divergent crawler content.
+- Confirmed API facts and inert curl examples live in a dependency-free documentation module. Why: keep technical examples consistent and testable without making live API calls.

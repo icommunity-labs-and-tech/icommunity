@@ -32,7 +32,7 @@ describe("GEO Phase 2 routes and entity boundaries", () => {
     expect(ibs[0].provider).toEqual({ "@id": "https://icommunity.io/#organization" });
     expect(ibs[0]).not.toHaveProperty("offers");
     expect(ibs[0]).not.toHaveProperty("aggregateRating");
-    expect(ibs[0]).not.toHaveProperty("documentation");
+    expect(ibs[0].subjectOf).toEqual({ "@type": "TechArticle", name: "Official iBS v2 API documentation", url: "https://api.icommunitylabs.com/v2/docs" });
     expect(graph.find((entry) => entry["@type"] === "Organization")?.address).toEqual({
       "@type": "PostalAddress", streetAddress: "Calle Colmenares, 3 – Bajo Dcha", addressLocality: "Madrid", postalCode: "28014", addressCountry: "ES",
     });

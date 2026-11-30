@@ -78,7 +78,7 @@ export const STATIC_ROUTES: StaticRoute[] = [
     path: "/recursos",
     title: "Blockchain Resources & Guides — iCommunity",
     description:
-      "Practical guides on blockchain use cases, payment tokenization and real estate tokenization from the iCommunity team.",
+      "iBS API tutorials and practical guides to blockchain evidence, timestamping, audit workflows, KYC/KYB and enterprise digital trust from iCommunity.",
     h1: "Resources and guides",
     changefreq: "weekly",
     priority: "0.7",

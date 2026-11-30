@@ -26,6 +26,7 @@ import { staticTrustContent } from "../src/seo/staticTrustContent";
 import { ecosystemProducts } from "../src/content/digitalTrust";
 import { webPage, breadcrumbs, productList } from "../src/lib/structuredData";
 import { articles } from "../src/content/articles";
+import { staticArticleContent, resourceSchemas } from "../src/seo/staticArticleContent";
 import { loadBlogPosts } from "./loadBlogPosts";
 
 const esc = (s: string) =>
@@ -126,17 +127,7 @@ export function seoPrerender(): Plugin {
       for (const a of articles) {
         const path = `/recursos/${a.slug}`;
         const body =
-          `<article><h1>${esc(a.title.en)}</h1>` +
-          a.intro.en.map((p) => `<p>${esc(p)}</p>`).join("") +
-          a.sections.en
-            .map(
-              (s) =>
-                `<h2>${esc(s.heading)}</h2>` +
-                s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("") +
-                (s.bullets?.length ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""),
-            )
-            .join("") +
-          `</article>` +
+          staticArticleContent(a) +
           (a.product ? `<p><a href="${a.product.url}">${esc(a.product.name)}</a></p>` : "") +
           `<h2>Related guides</h2><ul>` +
           (a.related ?? [])
@@ -145,17 +136,7 @@ export function seoPrerender(): Plugin {
             .map((x) => `<li><a href="/recursos/${x.slug}">${esc(x.title.en)}</a></li>`)
             .join("") +
           `</ul>`;
-        const jsonLd = [
-          {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: a.title.en,
-            description: a.description.en,
-            datePublished: a.date,
-            mainEntityOfPage: canonicalUrl(path),
-            publisher: { "@id": `${SITE_URL}/#organization` },
-          },
-        ];
+        const jsonLd = resourceSchemas(a);
         write(outDir, path, setPrerenderBody(setHead(template, { title: `${a.title.en} — iCommunity`, description: a.description.en, path, type: "article", jsonLd }), body));
         count++;
       }

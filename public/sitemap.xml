@@ -453,4 +453,29 @@
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://icommunity.io/recursos/certificar-archivos-texto-api-blockchain</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/sellado-blockchain-vs-cualificado</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/flujos-evidencia-auditoria-asincrona</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/kyc-kyb-vincular-identidad-evidencia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/infraestructura-blockchain-espana-evaluacion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

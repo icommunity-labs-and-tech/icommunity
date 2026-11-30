@@ -8,6 +8,7 @@ import PageSEO from "@/components/PageSEO";
 import { breadcrumbs, articleSchema } from "@/lib/structuredData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { articles, getArticle } from "@/content/articles";
+import { Button } from "@/components/ui/button";
 
 const formatDate = (iso: string, lang: "en" | "es") =>
   new Date(iso).toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {
@@ -45,6 +46,7 @@ const ArticlePage = () => {
             date: article.date,
             lang,
             section: article.category[lang],
+            sources: article.sources?.map((source) => source.url),
           }),
           breadcrumbs([
             { name: lang === "es" ? "Inicio" : "Home", path: "/" },
@@ -70,7 +72,7 @@ const ArticlePage = () => {
 
             <div className="flex items-center gap-3 text-xs mb-4">
               <span className="font-mono uppercase tracking-widest text-primary/80">{article.category[lang]}</span>
-              <span className="text-primary-foreground/50">{formatDate(article.date, lang)}</span>
+              {article.date && <span className="text-primary-foreground/50">{formatDate(article.date, lang)}</span>}
               <span className="inline-flex items-center gap-1.5 text-primary-foreground/50">
                 <Clock className="w-3.5 h-3.5" />
                 {article.readingMinutes} {lang === "es" ? "min de lectura" : "min read"}
@@ -87,6 +89,7 @@ const ArticlePage = () => {
       <main className="flex-1 py-16 md:py-20">
         <div className="ic-container max-w-3xl">
           <div className="space-y-5 mb-10">
+            {article.sources && <p className="text-sm font-mono text-muted-foreground">{lang === "es" ? "Por iCommunity · Equipo editorial y técnico" : "By iCommunity · Editorial and technical team"}</p>}
             {article.intro[lang].map((p, i) => (
               <p key={i} className={i === 0 ? "text-lg text-foreground/90 leading-relaxed" : "text-muted-foreground leading-relaxed"}>
                 {p}
@@ -103,6 +106,7 @@ const ArticlePage = () => {
                     <p key={i} className="text-muted-foreground leading-relaxed">{p}</p>
                   ))}
                 </div>
+                {section.code && <pre tabIndex={0} aria-label={section.heading} className="mt-5 max-w-full overflow-x-auto rounded-lg border border-border bg-secondary p-4 text-sm text-foreground leading-relaxed"><code>{section.code}</code></pre>}
                 {section.bullets && (
                   <ul className="mt-4 space-y-2">
                     {section.bullets.map((b, i) => (
@@ -116,6 +120,15 @@ const ArticlePage = () => {
               </section>
             ))}
           </div>
+
+          {article.sources && <section className="mt-12 border-t border-border pt-8">
+            <h2 className="text-xl font-semibold mb-4">{lang === "es" ? "Fuentes y documentación" : "Sources and documentation"}</h2>
+            <ul className="space-y-3">{article.sources.map((source) => <li key={source.url}><a href={source.url} className="text-primary underline underline-offset-4 break-words">{source.label[lang]}</a></li>)}</ul>
+          </section>}
+          {article.links && <nav aria-label={lang === "es" ? "Infraestructura relacionada" : "Related infrastructure"} className="mt-8">
+            <h2 className="text-xl font-semibold mb-4">{lang === "es" ? "Infraestructura relacionada" : "Related infrastructure"}</h2>
+            <ul className="space-y-3">{article.links.map((link) => <li key={link.url}><Link to={link.url} className="text-primary underline underline-offset-4">{link.label[lang]}</Link></li>)}</ul>
+          </nav>}
 
           <div className="ic-card mt-14 flex flex-col md:flex-row md:items-center gap-6 justify-between">
             <div className="md:max-w-xl space-y-3">
@@ -132,12 +145,12 @@ const ArticlePage = () => {
                 </a>
               )}
             </div>
-            <button
+            <Button
               onClick={() => setModalOpen(true)}
-              className="inline-flex items-center justify-center rounded-lg ic-gradient-cta px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity shrink-0"
+              className="ic-gradient-cta h-auto whitespace-normal px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 shrink-0"
             >
               {article.cta[lang].button}
-            </button>
+            </Button>
           </div>
 
           <div className="mt-14">

@@ -2,17 +2,20 @@
 // Each article targets a generic search term where iCommunity already ranks
 // on pages 3–5 according to Google Search Console data.
 
+import { ibsResources } from "./ibsResources";
+
 export type Lang = "en" | "es";
 
 export interface ArticleSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  code?: string;
 }
 
 export interface Article {
   slug: string;
-  date: string;
+  date?: string;
   readingMinutes: number;
   category: Record<Lang, string>;
   title: Record<Lang, string>;
@@ -24,9 +27,12 @@ export interface Article {
   related?: string[];
   /** Product this guide supports; linked from the CTA box. */
   product?: { name: string; url: string };
+  sources?: { url: string; label: Record<Lang, string> }[];
+  links?: { url: string; label: Record<Lang, string> }[];
 }
 
 export const articles: Article[] = [
+  ...ibsResources,
   {
     slug: "casos-de-uso-blockchain",
     related: ["trazabilidad-documental", "tokenizacion-de-pagos", "pasaporte-digital-de-producto-dpp"],
@@ -949,7 +955,7 @@ export const articles: Article[] = [
   },
   {
     slug: "trazabilidad-documental",
-    related: ["verifactu-blockchain", "ai-act-datos-personales-llm", "pasaporte-digital-de-producto-dpp"],
+    related: ["certificar-archivos-texto-api-blockchain", "sellado-blockchain-vs-cualificado", "flujos-evidencia-auditoria-asincrona", "verifactu-blockchain"],
     date: "2026-10-04",
     readingMinutes: 7,
     category: { es: "Evidencia verificable", en: "Verifiable evidence" },
@@ -982,15 +988,15 @@ export const articles: Article[] = [
           paragraphs: ["Para que un documento sea auditable con independencia del sistema que lo guarda se necesitan:"],
           bullets: [
             "Integridad: una huella criptográfica (hash) que cambia si se altera un solo bit.",
-            "Fecha cierta: un sello de tiempo emitido por un tercero o anclado en un registro público.",
-            "Verificabilidad independiente: que cualquiera pueda comprobar la prueba sin pedir permiso al emisor.",
+            "Referencia temporal: identificar qué fecha aporta la evidencia y cómo se interpreta.",
+            "Verificabilidad: conservar datos y contexto para comparar la evidencia según el acceso disponible.",
           ],
         },
         {
           heading: "Cómo funciona el sellado en blockchain",
           paragraphs: [
-            "El documento no se sube a ninguna red: solo se calcula su huella y se registra en una cadena de bloques junto con la fecha. Más adelante, cualquiera puede recalcular la huella del documento y compararla con la registrada. Si coinciden, queda demostrado que el documento existía en esa fecha y no ha cambiado.",
-            "Combinado con un sello de tiempo cualificado conforme a eIDAS, se obtiene una evidencia con presunción legal de exactitud de la fecha en toda la UE.",
+            "El hashing permite comparar una versión documental con su huella. El anclaje blockchain aporta una referencia para examinar integridad y cronología; no demuestra por sí solo veracidad ni autoría. Las condiciones de envío, almacenamiento y retención deben confirmarse para cada implementación.",
+            "El sellado blockchain no implica sellado electrónico cualificado. La guía relacionada compara ambos conceptos sin atribuir a iBS una condición cualificada ni prometer efectos jurídicos.",
           ],
         },
         {
@@ -1023,15 +1029,15 @@ export const articles: Article[] = [
           paragraphs: ["For a document to be auditable independently of the system that stores it, you need:"],
           bullets: [
             "Integrity: a cryptographic fingerprint (hash) that changes if a single bit is altered.",
-            "Certain date: a timestamp issued by a third party or anchored on a public ledger.",
-            "Independent verifiability: anyone can check the proof without asking the issuer.",
+            "Time reference: identify which date the evidence supplies and how it is interpreted.",
+            "Verifiability: retain data and context to compare evidence within available access conditions.",
           ],
         },
         {
           heading: "How blockchain sealing works",
           paragraphs: [
-            "The document is not uploaded to any network: only its fingerprint is computed and recorded on a blockchain together with the date. Later, anyone can recompute the document's fingerprint and compare it with the recorded one. If they match, it is proven that the document existed on that date and has not changed.",
-            "Combined with a qualified timestamp under eIDAS, the result is evidence with a legal presumption of date accuracy across the EU.",
+            "Hashing supports comparison of a document version with its fingerprint. Blockchain anchoring supplies a reference for examining integrity and chronology; it does not alone prove truth or authorship. Submission, storage and retention conditions must be confirmed for each implementation.",
+            "Blockchain timestamping does not imply qualified electronic timestamping. The related guide compares these concepts without attributing qualified status to iBS or promising legal effects.",
           ],
         },
         {

@@ -10,6 +10,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { findTrustLanding, type TrustLanding } from "@/content/trustLandings";
 import { trustLandingSchemas } from "@/seo/trustLandingSeo";
 import infrastructureImage from "@/assets/hero-empresa.png";
+import { IBS_DOCS_URL } from "@/content/ibsDocumentation";
 
 const TrustLandingPage = ({ page }: { page: TrustLanding }) => {
   const { lang } = useLanguage();
@@ -35,6 +36,7 @@ const TrustLandingPage = ({ page }: { page: TrustLanding }) => {
             <Button onClick={openContact} className="ic-gradient-cta text-primary-foreground h-auto whitespace-normal text-left py-3 px-5 gap-3">
               {copy.cta}<ArrowRight className="h-4 w-4 shrink-0" />
             </Button>
+            {page.documentation && <a href={IBS_DOCS_URL} className="block mt-5 text-primary-foreground underline underline-offset-4">{lang === "es" ? "Documentación oficial iBS v2" : "Official iBS v2 documentation"}</a>}
           </div>
         </header>
 
