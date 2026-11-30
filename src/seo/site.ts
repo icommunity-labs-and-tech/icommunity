@@ -4,6 +4,7 @@
 
 // Canonical host is the apex domain: www.icommunity.io redirects here and
 // Search Console traffic is recorded on https://icommunity.io/.
+import { trustLandings } from "../content/trustLandings";
 import { BLOG_LEGACY_REDIRECTS } from "../content/blogLegacyRedirects";
 
 export const SITE_URL = "https://icommunity.io";
@@ -14,12 +15,12 @@ export const TRUST_METADATA = {
     es: { title: "iCommunity Digital Trust Infrastructure | API iBS", description: "iCommunity Digital Trust Infrastructure: API empresarial iBS de evidencia blockchain, hashing, sellado de tiempo, integridad de datos y trazabilidad para auditorías." },
   },
   "/soluciones": {
-    en: { title: "Solutions: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile and Musicdibs: product traceability, AI data governance, document certification and music rights on iCommunity infrastructure." },
-    es: { title: "Soluciones: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile y Musicdibs: trazabilidad de productos, gobernanza de datos para IA, certificación documental y derechos musicales con iCommunity." },
+    en: { title: "Solutions: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile and Musicdibs: product traceability, AI data governance, document certification AI music creation, rights registration and distribution on iCommunity infrastructure." },
+    es: { title: "Soluciones: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile y Musicdibs: trazabilidad de productos, gobernanza de datos para IA, certificación documental creación musical con IA, registro y distribución con iCommunity." },
   },
   "/empresa": {
-    en: { title: "About iCommunity | Digital Trust Infrastructure", description: "Meet iCommunity, the company behind Digital Trust Infrastructure and the iBS enterprise Blockchain Evidence API for data integrity, traceability and audits." },
-    es: { title: "Empresa | iCommunity Digital Trust Infrastructure", description: "Conoce iCommunity, la empresa de Digital Trust Infrastructure y la API empresarial iBS de evidencia blockchain para integridad, trazabilidad y auditoría." },
+    en: { title: "About iCommunity | Digital Trust Infrastructure", description: "Meet iCommunity, a Spain-based European provider of Digital Trust Infrastructure and the iBS enterprise Blockchain Evidence API for integrity and traceability." },
+    es: { title: "Empresa | iCommunity Digital Trust Infrastructure", description: "Conoce iCommunity, proveedor europeo con sede en España de Digital Trust Infrastructure y de la API empresarial iBS para evidencia verificable y trazabilidad." },
   },
   "/partners": {
     en: { title: "Partner Program for Integrators — iCommunity", description: "Join the iCommunity partner ecosystem: technology integrators, certification bodies, SaaS platforms and public administrations." },
@@ -44,6 +45,7 @@ export interface StaticRoute {
 // English metadata: crawlers render with an English locale, so the prerendered
 // HTML matches what Googlebot sees after hydration.
 export const STATIC_ROUTES: StaticRoute[] = [
+  ...trustLandings.map((page): StaticRoute => ({ path: page.path, title: page.copy.en.title, description: page.copy.en.description, h1: page.copy.en.h1, changefreq: "monthly", priority: page.intent === "product" ? "0.9" : "0.7" })),
   {
     path: "/",
     ...TRUST_METADATA["/"].en,
@@ -131,6 +133,9 @@ export const STATIC_ROUTES: StaticRoute[] = [
 export const LEGACY_INTERNAL_REDIRECTS: Record<string, string> = {
   // Imported posts (/blog) and retired product pages (iPass → CertyPass, CertyFile → /soluciones)
   ...BLOG_LEGACY_REDIRECTS,
+  // The former BaaS root is now a canonical page; preserve the old EN alias.
+  // Do not redirect all BaaS children: their existing destinations stay intact.
+  "/en/blockchain-as-a-service/": "/blockchain-as-a-service",
   "/tokenizacion-de-pagos/": "/recursos/tokenizacion-de-pagos",
   "/tokenizacion-de-pagos-mediante-blockchain/": "/recursos/tokenizacion-de-pagos",
   "/en/tokenization-of-payments/": "/recursos/tokenizacion-de-pagos",

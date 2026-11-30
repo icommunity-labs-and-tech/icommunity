@@ -50,7 +50,7 @@ const Solutions = () => {
           ]),
         ]}
       />
-      <Navbar onOpenModal={() => setModalOpen(true)} />
+      <Navbar solid onOpenModal={() => setModalOpen(true)} />
 
       <main className="flex-1 pt-28 pb-20">
         <div className="ic-container">
@@ -95,6 +95,7 @@ const Solutions = () => {
           <section className="mt-16 max-w-3xl">
             <h2 className="text-xl font-semibold text-foreground mb-3">{copy.evidenceHeading}</h2>
             <p className="text-muted-foreground text-sm leading-relaxed">{copy.evidenceIntro}</p>
+            <Link to="/blockchain-evidence-api" className="inline-block text-primary underline underline-offset-4 mt-3">{lang === "es" ? "Conocer la API iBS" : "Explore the iBS API"}</Link>
             <p className="text-muted-foreground text-sm leading-relaxed mt-3">{copy.boundary}</p>
             <p className="text-muted-foreground text-sm leading-relaxed mt-3">
               <Link to="/recursos/trazabilidad-documental" className="underline underline-offset-4 hover:text-foreground">{lang === "es" ? "Trazabilidad documental" : "Document traceability"}</Link>{" · "}

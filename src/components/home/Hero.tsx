@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import logoMadrid from "@/assets/logo-ayto-madrid-gray-4.png";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -77,7 +78,7 @@ const Hero = ({ onOpenModal }: { onOpenModal?: () => void }) => {
   }, []);
 
   return (
-    <section className="hero pt-28 pb-24 md:pt-36 md:pb-36">
+    <section className="hero pt-24 pb-24 md:pt-36 md:pb-36">
       <video
         ref={videoRef}
         autoPlay
@@ -102,15 +103,15 @@ const Hero = ({ onOpenModal }: { onOpenModal?: () => void }) => {
               <span className="text-[12px] font-semibold tracking-widest text-primary-foreground uppercase">{t.badge}</span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] text-primary-foreground mb-8 max-w-[560px]">
+            <h1 className="text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] text-primary-foreground mb-6 md:mb-8 max-w-[560px]">
               {t.h1}
             </h1>
 
-            <p className="text-lg md:text-xl text-primary-foreground/90 font-light mb-12 max-w-[480px] leading-relaxed">
+            <p className="text-lg md:text-xl text-primary-foreground/90 font-light mb-6 md:mb-12 max-w-[480px] leading-relaxed">
               {t.sub}
             </p>
 
-            <div className="flex flex-col gap-3 mb-14 max-w-[480px]">
+            <div className="flex flex-col gap-3 mb-8 md:mb-14 max-w-[480px]">
               {t.bullets.map((b) => (
                 <div key={b} className="flex items-center gap-3 rounded-xl border border-primary-foreground/15 bg-primary-foreground/8 backdrop-blur-sm px-5 py-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-ic-blue-glow flex-shrink-0" />
@@ -120,15 +121,15 @@ const Hero = ({ onOpenModal }: { onOpenModal?: () => void }) => {
             </div>
 
             <div>
-              <button
+              <Button
                 onClick={() => {
                   const el = document.getElementById("trust-architecture");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center rounded-lg ic-gradient-cta px-8 py-3.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity shadow-lg shadow-ic-blue/20"
+                className="inline-flex items-center justify-center rounded-lg ic-gradient-cta h-auto px-8 py-3.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition-opacity shadow-lg shadow-ic-blue/20"
               >
                 {t.cta1}
-              </button>
+              </Button>
             </div>
           </motion.div>
 

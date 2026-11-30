@@ -2,14 +2,18 @@
 
 > iCommunity Digital Trust Infrastructure provides verifiable evidence, data integrity and traceability for audit-ready digital records through its iBS enterprise Blockchain Evidence API.
 
-iCommunity is the infrastructure provider. iBS is its enterprise Blockchain Evidence API, not the ICOM token. It combines hashing (cryptographic fingerprints), timestamping and blockchain anchoring to make records verifiable against original data and support traceable event histories and audits. Evidence supports audit and compliance work; it does not automatically establish regulatory compliance or guarantee legal admissibility. Timestamping does not imply qualified eIDAS trust-service status.
+iCommunity is a Spain-based European infrastructure provider. This identifies its location, not service coverage, certification or data residency. iBS is its enterprise Blockchain Evidence API, not the ICOM token. It combines hashing (cryptographic fingerprints), timestamping and blockchain anchoring to make records verifiable against original data and support traceable event histories and audits. Evidence supports audit and compliance work; it does not automatically establish regulatory compliance or guarantee legal admissibility. Timestamping does not imply qualified eIDAS trust-service status.
 
 CertyPass, Privaro, Certyfile and Musicdibs are distinct products presented on the iCommunity infrastructure ecosystem. Their relationships and capabilities are described on the existing solutions page. Spanish and English share the same canonical URLs; the visible language depends on the reader's language preference. There are no separate language-path URLs.
 
 ## Infrastructure and company
 
 - [iCommunity](https://icommunity.io/): Digital Trust Infrastructure, use cases, evidence lifecycle and ecosystem.
-- [iBS enterprise Blockchain Evidence API](https://icommunity.io/#trust-architecture): Hashing, timestamping, blockchain anchoring, data integrity verification, traceability and audit-ready records; provided by iCommunity.
+- [iBS enterprise Blockchain Evidence API](https://icommunity.io/blockchain-evidence-api): Hashing, timestamping, blockchain anchoring, data integrity verification, traceability and audit-ready records; provided by iCommunity.
+- [Digital Trust Infrastructure](https://icommunity.io/digital-trust-infrastructure): Corporate category; independence, source context and ecosystem relationships.
+- [Blockchain timestamping API](https://icommunity.io/blockchain-timestamping-api): Developer-focused integrity/time design questions; no unverified endpoints or qualified eIDAS claims.
+- [Blockchain as a Service](https://icommunity.io/blockchain-as-a-service): Enterprise blockchain discovery in Spain and evolution from BaaS to digital trust; not generic blockchain hosting.
+- [Digital evidence platform](https://icommunity.io/digital-evidence-platform): Business and audit workflows, source context, evidence ownership and limitations.
 - [Solutions](https://icommunity.io/soluciones): Product relationships and links to official websites.
 - [Company](https://icommunity.io/empresa): Mission, independence, interoperability and contact.
 - [Partners](https://icommunity.io/partners): API integration, certification and oversight, institutional collaboration and partner types.
@@ -21,7 +25,7 @@ CertyPass, Privaro, Certyfile and Musicdibs are distinct products presented on t
 - [Privaro documentation](https://privaro.ai/docs): Official documentation for Privaro's PII detection API and LLM proxy; not iBS API documentation.
 - [Privaro API reference](https://privaro.ai/docs/api): Official Privaro API reference; not iBS API documentation.
 - [Certyfile](https://certyfile.com/): Document certification and verification of file integrity and date.
-- [Musicdibs](https://musicdibs.com/): Music rights registration and verification with traceable evidence.
+- [Musicdibs](https://musicdibs.com/): AI music creation, rights registration and distribution, with traceable evidence for music registration.
 
 ## Resources
 

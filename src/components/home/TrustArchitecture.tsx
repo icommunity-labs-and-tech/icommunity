@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { Server, Shield, FileCheck } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+import { Link } from "react-router-dom";
 import { trustCopy } from "@/content/digitalTrust";
 
 const texts = {
@@ -76,6 +77,7 @@ const TrustArchitecture = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: t.title.replace("<span>", '<span class="text-primary">').replace("</span>", "</span>") }} />
           <p className="text-muted-foreground text-lg max-w-4xl mx-auto">{t.subtitle}</p>
           <p className="text-muted-foreground text-sm max-w-4xl mx-auto mt-4">{trustCopy[lang].boundary}</p>
+          <Link to="/blockchain-evidence-api" className="inline-block mt-4 text-primary underline underline-offset-4">{lang === "es" ? "Conocer la API empresarial iBS" : "Explore the iBS enterprise API"}</Link>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 32 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, delay: 0.2 }} className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-6 lg:gap-0">

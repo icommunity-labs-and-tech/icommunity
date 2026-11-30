@@ -25,6 +25,11 @@ const entries = [
   })),
 ];
 
+// Catch canonical route collisions before shipping conflicting discoverability output.
+if (new Set(entries.map((entry) => entry.loc)).size !== entries.length) {
+  throw new Error("Duplicate canonical URL in sitemap entries");
+}
+
 const xml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,

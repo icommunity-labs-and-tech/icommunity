@@ -29,6 +29,11 @@ const texts = {
         { label: "Solutions", isSolutionsDropdown: true },
       ] as FooterLink[] },
       { title: "Guides", links: [
+        { label: "iBS Evidence API", route: "/blockchain-evidence-api" },
+        { label: "Digital Trust Infrastructure", route: "/digital-trust-infrastructure" },
+        { label: "Timestamping API", route: "/blockchain-timestamping-api" },
+        { label: "Enterprise blockchain", route: "/blockchain-as-a-service" },
+        { label: "Digital evidence", route: "/digital-evidence-platform" },
         { label: "Digital Product Passport", route: "/recursos/pasaporte-digital-de-producto-dpp" },
         { label: "AI Act & personal data", route: "/recursos/ai-act-datos-personales-llm" },
         { label: "Document traceability", route: "/recursos/trazabilidad-documental" },
@@ -54,6 +59,11 @@ const texts = {
         { label: "Soluciones", isSolutionsDropdown: true },
       ] as FooterLink[] },
       { title: "Guías", links: [
+        { label: "API de evidencia iBS", route: "/blockchain-evidence-api" },
+        { label: "Infraestructura de confianza digital", route: "/digital-trust-infrastructure" },
+        { label: "API de sellado de tiempo", route: "/blockchain-timestamping-api" },
+        { label: "Blockchain empresarial", route: "/blockchain-as-a-service" },
+        { label: "Evidencia digital", route: "/digital-evidence-platform" },
         { label: "Pasaporte Digital de Producto", route: "/recursos/pasaporte-digital-de-producto-dpp" },
         { label: "AI Act y datos personales", route: "/recursos/ai-act-datos-personales-llm" },
         { label: "Trazabilidad documental", route: "/recursos/trazabilidad-documental" },

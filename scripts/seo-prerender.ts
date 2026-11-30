@@ -19,6 +19,9 @@ import {
   canonicalUrl,
   seoTitle,
 } from "../src/seo/site";
+import { findTrustLanding } from "../src/content/trustLandings";
+import { staticLandingContent } from "../src/seo/staticLandingContent";
+import { trustLandingSchemas } from "../src/seo/trustLandingSeo";
 import { staticTrustContent } from "../src/seo/staticTrustContent";
 import { ecosystemProducts } from "../src/content/digitalTrust";
 import { webPage, breadcrumbs, productList } from "../src/lib/structuredData";
@@ -29,7 +32,7 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const NAV = `<nav><a href="/">iCommunity</a> · <a href="/soluciones">Solutions</a> · <a href="/partners">Partners</a> · <a href="/recursos">Resources</a> · <a href="/empresa">About</a> · <a href="/blog">Blog</a></nav>`;
-const FOOTER_GUIDES = `<footer><a href="/recursos/pasaporte-digital-de-producto-dpp">Digital Product Passport</a> · <a href="/recursos/ai-act-datos-personales-llm">AI Act &amp; personal data</a> · <a href="/recursos/trazabilidad-documental">Document traceability</a> · <a href="/recursos/verifactu-blockchain">Verifactu</a></footer>`;
+const FOOTER_GUIDES = `<footer><a href="/blockchain-evidence-api">iBS Evidence API</a> · <a href="/digital-trust-infrastructure">Digital Trust Infrastructure</a> · <a href="/blockchain-timestamping-api">Timestamping API</a> · <a href="/blockchain-as-a-service">Enterprise blockchain</a> · <a href="/digital-evidence-platform">Digital evidence</a> · <a href="/recursos/pasaporte-digital-de-producto-dpp">Digital Product Passport</a> · <a href="/recursos/ai-act-datos-personales-llm">AI Act &amp; personal data</a> · <a href="/recursos/trazabilidad-documental">Document traceability</a> · <a href="/recursos/verifactu-blockchain">Verifactu</a></footer>`;
 
 function setHead(html: string, o: { title: string; description: string; path: string; type?: string; lang?: string; jsonLd?: object[] }) {
   const url = canonicalUrl(o.path);
@@ -101,7 +104,8 @@ export function seoPrerender(): Plugin {
       let count = 0;
 
       for (const r of STATIC_ROUTES) {
-        const body = staticTrustContent(r.path) ?? (
+        const landing = findTrustLanding(r.path);
+        const body = (landing ? staticLandingContent(landing) : staticTrustContent(r.path)) ?? (
           `<h1>${esc(r.h1)}</h1><p>${esc(r.description)}</p>` +
           (r.path === "/soluciones"
             ? `<ul><li><a href="https://certypass.com/">CertyPass</a> — <a href="/recursos/pasaporte-digital-de-producto-dpp">Digital Product Passport guide</a></li><li><a href="https://privaro.ai">Privaro</a> — <a href="/recursos/ai-act-datos-personales-llm">AI Act and personal data in LLMs</a></li><li><a href="https://musicdibs.com/">MusicDibs</a></li><li><a href="https://certyfile.com/">CertyFile</a> — <a href="/recursos/trazabilidad-documental">Document traceability</a></li></ul>`
@@ -112,8 +116,8 @@ export function seoPrerender(): Plugin {
           (r.path === "/blog"
             ? `<ul>${blogPosts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title.en)}</a> (${p.date})</li>`).join("")}</ul>`
             : ""));
-        const jsonLd = [webPage({ path: r.path, name: r.title, description: r.description, lang: "en", type: r.path === "/empresa" ? "AboutPage" : r.path === "/soluciones" ? "CollectionPage" : "WebPage" })];
-        if (r.path !== "/") jsonLd.push(breadcrumbs([{ name: "Home", path: "/" }, { name: r.h1, path: r.path }]));
+        const jsonLd = landing ? trustLandingSchemas(landing, "en") : [webPage({ path: r.path, name: r.title, description: r.description, lang: "en", type: r.path === "/empresa" ? "AboutPage" : r.path === "/soluciones" ? "CollectionPage" : "WebPage" })];
+        if (!landing && r.path !== "/") jsonLd.push(breadcrumbs([{ name: "Home", path: "/" }, { name: r.h1, path: r.path }]));
         if (r.path === "/soluciones") jsonLd.push(productList(ecosystemProducts.map((p) => ({ ...p, description: p.description.en }))));
         write(outDir, r.path, setPrerenderBody(setHead(template, { ...r, jsonLd }), body));
         count++;

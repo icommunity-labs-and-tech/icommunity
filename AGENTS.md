@@ -13,3 +13,6 @@
 
 - Current trust definitions and ecosystem relationships live in dependency-free `src/content/digitalTrust.ts`; primary-route metadata lives in `src/seo/site.ts` and summaries in `src/seo/staticTrustContent.ts`. Why: runtime and prerender use equivalent public facts without browser-only imports.
 - iBS SoftwareApplication is defined once in the static entity graph at `https://icommunity.io/#ibs`, with its provider referencing the Organization; ecosystem entries use SoftwareApplication without invented offers or ratings. Why: identify software honestly without implying unverified commercial or trust-service status.
+
+- GEO landing content and intent live in `src/content/trustLandings.ts`; one `TrustLandingPage` renders them, with matching static output and WebPage/Breadcrumb schemas referencing the single iBS entity. Why: keep factual bilingual content equivalent across runtime and prerender without duplicate product entities or FAQ rich-result claims.
+- The canonical `/blockchain-as-a-service` page owns the former legacy root; its old English alias redirects internally while existing child redirects and news paths remain unchanged. Why: retain category URL equity without swallowing distinct historical content.

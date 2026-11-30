@@ -8,6 +8,7 @@ import PageSEO from "@/components/PageSEO";
 import { webPage, breadcrumbs } from "@/lib/structuredData";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { articles } from "@/content/articles";
+import { trustLandings } from "@/content/trustLandings";
 import ComplianceGuide from "@/components/ComplianceGuide";
 
 const texts = {
@@ -84,6 +85,15 @@ const Recursos = () => {
 
       <main className="flex-1 py-20">
         <div className="ic-container">
+          <section className="mb-16 border-b border-border pb-12">
+            <h2 className="text-3xl font-bold text-foreground mb-8">{lang === "es" ? "Infraestructura y evidencia digital" : "Digital trust and evidence infrastructure"}</h2>
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+              {trustLandings.map((page) => <div key={page.path}>
+                <h3 className="text-lg font-semibold mb-3"><Link to={page.path} className="text-primary underline underline-offset-4">{page.copy[lang].h1}</Link></h3>
+                <p className="text-muted-foreground leading-relaxed">{page.copy[lang].intro}</p>
+              </div>)}
+            </div>
+          </section>
           <div className="grid md:grid-cols-3 gap-8">
             {articles.map((a) => (
               <article key={a.slug} className="ic-card flex flex-col gap-4">

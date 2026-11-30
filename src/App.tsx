@@ -7,6 +7,8 @@ import { HelmetProvider } from "react-helmet-async";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import TrustLandingPage from "./pages/TrustLandingPage";
+import { trustLandings } from "@/content/trustLandings";
 import Index from "./pages/Index";
 import Solutions from "./pages/Solutions";
 import Partners from "./pages/Partners";
@@ -43,6 +45,7 @@ const App = () => (
             <AnalyticsTracker />
             <Routes>
               <Route path="/" element={<Index />} />
+              {trustLandings.map((page) => <Route key={page.path} path={page.path} element={<TrustLandingPage page={page} />} />)}
               <Route path="/soluciones" element={<Solutions />} />
               <Route path="/partners" element={<Partners />} />
               <Route path="/empresa" element={<Empresa />} />

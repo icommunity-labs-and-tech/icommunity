@@ -49,7 +49,7 @@ const texts = {
   },
 };
 
-const Navbar = ({ onOpenModal }: { onOpenModal?: () => void }) => {
+const Navbar = ({ onOpenModal, solid = false }: { onOpenModal?: () => void; solid?: boolean }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
@@ -94,7 +94,9 @@ const Navbar = ({ onOpenModal }: { onOpenModal?: () => void }) => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        solid
+          ? "bg-ic-navy border-b border-primary-foreground/10"
+          : scrolled
           ? "bg-[rgba(20,25,60,0.65)] backdrop-blur-[12px] border-b border-primary-foreground/10 shadow-lg shadow-black/10"
           : "bg-transparent border-b border-transparent"
       }`}

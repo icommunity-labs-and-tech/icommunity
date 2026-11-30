@@ -33,8 +33,8 @@ const texts = {
       {
         id: "musicdibs",
         eyebrow: "Musicdibs",
-        title: "Music Rights Registration",
-        desc: "Registration and verification of copyright for musical works with traceable evidence.",
+        title: "Music Creation & Rights",
+        desc: "AI music creation, rights registration and distribution, with traceable evidence for music registration.",
         tag: "Built on iCommunity",
         cta: "Go to Musicdibs",
       },
@@ -72,8 +72,8 @@ const texts = {
       {
         id: "musicdibs",
         eyebrow: "Musicdibs",
-        title: "Registro de Derechos Musicales",
-        desc: "Registro y verificación de derechos de autor de obras musicales con evidencia trazable.",
+        title: "Creación Musical y Derechos",
+        desc: "Creación musical con IA, registro de derechos y distribución, con evidencia trazable para el registro musical.",
         tag: "Construido sobre iCommunity",
         cta: "Ir a Musicdibs",
       },

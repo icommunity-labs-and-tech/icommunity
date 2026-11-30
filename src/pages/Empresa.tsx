@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Shield, Globe2, Scale, Send } from "lucide-react";
@@ -162,6 +163,7 @@ const Empresa = () => {
       <Section><div className="ic-container max-w-3xl text-center">
         <FadeIn><h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6" dangerouslySetInnerHTML={{ __html: t.missionTitle.replace("<span>", '<span class="ic-text-gradient">').replace("</span>", "</span>") }} /></FadeIn>
         <FadeIn delay={0.1}><p className="text-base md:text-lg text-muted-foreground leading-relaxed">{t.missionText}</p></FadeIn>
+        <Link to="/digital-trust-infrastructure" className="inline-block mt-5 text-primary underline underline-offset-4">{lang === "es" ? "Nuestra infraestructura de confianza digital" : "Our Digital Trust Infrastructure"}</Link>
       </div></Section>
 
       <Section className="bg-secondary/30"><div className="ic-container max-w-5xl">

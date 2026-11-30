@@ -5,3 +5,11 @@
 - [x] Strengthen llms.txt, crawler exclusions and equivalent static content; preserve existing routes and redirects.
 - [x] Validate tests, generated HTML, sitemap, links and desktop/mobile rendering; report limitations in GEO_PHASE_1_REVIEW.md.
 - [x] Stop for review without publishing or deploying.
+
+# GEO Phase 2
+
+- [x] Address shorter home copy/mobile CTA, solutions contrast, Spain-based positioning and Musicdibs scope.
+- [x] Add five differentiated bilingual pages with contact flow, visible FAQs and related guides/cases.
+- [x] Resolve BaaS legacy conflict; integrate contextual links, sitemap, equivalent prerender, llms and stable iBS entity URL.
+- [x] Validate policy tests, routes, generated HTML and bilingual desktop/mobile flows; document actual results and unresolved facts.
+- [x] Stop after Phase 2 without publishing/deploying or starting Phase 3.
