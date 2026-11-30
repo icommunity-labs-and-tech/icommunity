@@ -18,7 +18,8 @@ const BlogPostPage = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLanguage();
-  const { data: blogPosts = [], isLoading } = usePublishedPosts();
+  const { data: blogPosts = [], isLoading: queryLoading, isPlaceholderData } = usePublishedPosts();
+  const isLoading = queryLoading || isPlaceholderData;
   const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post && isLoading) {
