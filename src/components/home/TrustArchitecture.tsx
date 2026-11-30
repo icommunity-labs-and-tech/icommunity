@@ -3,11 +3,13 @@ import { useRef } from "react";
 import { Server, Shield, FileCheck } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
+import { trustCopy } from "@/content/digitalTrust";
+
 const texts = {
   en: {
     badge: "HOW IT WORKS",
     title: "From digital events to <span>audit-ready evidence</span>",
-    subtitle: "Turns digital events into verifiable audit evidence — without modifying existing systems",
+    subtitle: trustCopy.en.architecture,
     origins: [
       { label: "KYC Provider", sub: "Identity verification" },
       { label: "Fintech", sub: "Regulated operations" },
@@ -20,7 +22,7 @@ const texts = {
     ],
     eventsLabel: "events",
     evidenceLabel: "evidence",
-    coreTitle: "iCommunity Trust Layer",
+    coreTitle: "iBS · iCommunity Trust Layer",
     coreDesc: "Independent cryptographic layer with timestamp sealing and verifiable integrity",
     coreBadges: ["SHA-512 Hash", "Timestamp", "Immutable Record", "Traceable Evidence"],
     netTitle: "Distributed Certification Network",
@@ -30,7 +32,7 @@ const texts = {
   es: {
     badge: "CÓMO FUNCIONA",
     title: "De eventos digitales a <span>evidencia lista para auditoría</span>",
-    subtitle: "Convierte eventos digitales en evidencia de auditoría verificable — sin modificar los sistemas existentes",
+    subtitle: trustCopy.es.architecture,
     origins: [
       { label: "Proveedor KYC", sub: "Verificación de identidad" },
       { label: "Fintech", sub: "Operaciones reguladas" },
@@ -43,7 +45,7 @@ const texts = {
     ],
     eventsLabel: "eventos",
     evidenceLabel: "evidencia",
-    coreTitle: "iCommunity Trust Layer",
+    coreTitle: "iBS · iCommunity Trust Layer",
     coreDesc: "Capa criptográfica independiente con sellado temporal e integridad verificable",
     coreBadges: ["Hash SHA-512", "Sellado de tiempo", "Registro inmutable", "Evidencia trazable"],
     netTitle: "Red de Certificación Distribuida",
@@ -73,6 +75,7 @@ const TrustArchitecture = () => {
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: t.title.replace("<span>", '<span class="text-primary">').replace("</span>", "</span>") }} />
           <p className="text-muted-foreground text-lg max-w-4xl mx-auto">{t.subtitle}</p>
+          <p className="text-muted-foreground text-sm max-w-4xl mx-auto mt-4">{trustCopy[lang].boundary}</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 32 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.7, delay: 0.2 }} className="grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-6 lg:gap-0">

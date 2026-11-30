@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PageSEO from "@/components/PageSEO";
+import { TRUST_METADATA } from "@/seo/site";
 import { webPage } from "@/lib/structuredData";
 import Navbar from "@/components/home/Navbar";
 import Hero from "@/components/home/Hero";
@@ -34,26 +35,15 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSEO
-        title={
-          lang === "es"
-            ? "iCommunity | Evidencia verificable para auditorías"
-            : "iCommunity | Verifiable Evidence for Audits"
-        }
-        description={
-          lang === "es"
-            ? "Demuestra el cumplimiento con evidencia trazable y sellado de tiempo con validez legal. Infraestructura de confianza para sectores regulados. Solicita una demo."
-            : "Prove compliance with traceable, timestamped evidence that stands up to audits. Trust infrastructure for regulated industries. Request a demo."
-        }
+        title={TRUST_METADATA["/" ][lang].title}
+        description={TRUST_METADATA["/"][lang].description}
         path="/"
         lang={lang}
         jsonLd={[
           webPage({
             path: "/",
-            name: lang === "es" ? "iCommunity | Evidencia verificable para auditorías" : "iCommunity | Verifiable Evidence for Audits",
-            description:
-              lang === "es"
-                ? "Infraestructura de confianza para sectores regulados: evidencia trazable con sellado de tiempo."
-                : "Trust infrastructure for regulated industries: traceable, timestamped evidence.",
+            name: TRUST_METADATA["/"][lang].title,
+            description: TRUST_METADATA["/"][lang].description,
             lang,
           }),
         ]}

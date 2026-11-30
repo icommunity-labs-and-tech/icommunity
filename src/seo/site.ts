@@ -8,6 +8,28 @@ import { BLOG_LEGACY_REDIRECTS } from "../content/blogLegacyRedirects";
 
 export const SITE_URL = "https://icommunity.io";
 
+export const TRUST_METADATA = {
+  "/": {
+    en: { title: "iCommunity Digital Trust Infrastructure | iBS API", description: "iCommunity Digital Trust Infrastructure: iBS enterprise Blockchain Evidence API for verifiable evidence, hashing, timestamping, data integrity and audit-ready records." },
+    es: { title: "iCommunity Digital Trust Infrastructure | API iBS", description: "iCommunity Digital Trust Infrastructure: API empresarial iBS de evidencia blockchain, hashing, sellado de tiempo, integridad de datos y trazabilidad para auditorías." },
+  },
+  "/soluciones": {
+    en: { title: "Solutions: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile and Musicdibs: product traceability, AI data governance, document certification and music rights on iCommunity infrastructure." },
+    es: { title: "Soluciones: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile y Musicdibs: trazabilidad de productos, gobernanza de datos para IA, certificación documental y derechos musicales con iCommunity." },
+  },
+  "/empresa": {
+    en: { title: "About iCommunity | Digital Trust Infrastructure", description: "Meet iCommunity, the company behind Digital Trust Infrastructure and the iBS enterprise Blockchain Evidence API for data integrity, traceability and audits." },
+    es: { title: "Empresa | iCommunity Digital Trust Infrastructure", description: "Conoce iCommunity, la empresa de Digital Trust Infrastructure y la API empresarial iBS de evidencia blockchain para integridad, trazabilidad y auditoría." },
+  },
+  "/partners": {
+    en: { title: "Partner Program for Integrators — iCommunity", description: "Join the iCommunity partner ecosystem: technology integrators, certification bodies, SaaS platforms and public administrations." },
+    es: { title: "Programa de partners e integradores — iCommunity", description: "Únete al ecosistema de partners de iCommunity: integradores tecnológicos, entidades certificadoras, plataformas SaaS y administraciones públicas." },
+  },
+};
+
+export const seoTitle = (title: string) =>
+  title.includes("iCommunity") || title.length + " — iCommunity".length > 60 ? title : `${title} — iCommunity`;
+
 export const NEWS_BLOG = "https://noticias.icommunity.io";
 
 export interface StaticRoute {
@@ -24,37 +46,29 @@ export interface StaticRoute {
 export const STATIC_ROUTES: StaticRoute[] = [
   {
     path: "/",
-    title: "iCommunity | Verifiable Evidence for Audits",
-    description:
-      "Prove compliance with traceable, timestamped evidence that stands up to audits. Trust infrastructure for regulated industries. Request a demo.",
-    h1: "Verifiable evidence and regulatory trust infrastructure for audits",
+    ...TRUST_METADATA["/"].en,
+    h1: "Turn digital processes into auditable evidence",
     changefreq: "weekly",
     priority: "1.0",
   },
   {
     path: "/soluciones",
-    title: "Solutions: CertyPass, Privaro, MusicDibs, CertyFile",
-    description:
-      "Digital product passport, data anonymization for AI and music rights registration, built on iCommunity's verifiable evidence infrastructure.",
-    h1: "Solutions: CertyPass (Digital Product Passport), Privaro (AI compliance gateway) and MusicDibs",
+    ...TRUST_METADATA["/soluciones"].en,
+    h1: "Solutions on iCommunity infrastructure",
     changefreq: "weekly",
     priority: "0.9",
   },
   {
     path: "/partners",
-    title: "Partner Program for Integrators — iCommunity",
-    description:
-      "Join the iCommunity partner ecosystem: technology integrators, certification bodies, SaaS platforms and public administrations.",
-    h1: "iCommunity partner program",
+    ...TRUST_METADATA["/partners"].en,
+    h1: "Grow your business with verifiable trust",
     changefreq: "monthly",
     priority: "0.7",
   },
   {
     path: "/empresa",
-    title: "About Us: Regulatory Trust Infrastructure — iCommunity",
-    description:
-      "Meet iCommunity, the Spanish company building verifiable evidence and timestamping infrastructure for regulated industries across Europe.",
-    h1: "About iCommunity",
+    ...TRUST_METADATA["/empresa"].en,
+    h1: "Independent technology infrastructure for regulated systems",
     changefreq: "monthly",
     priority: "0.7",
   },

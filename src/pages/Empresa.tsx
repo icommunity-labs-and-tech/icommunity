@@ -24,20 +24,19 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
 
 const Section = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (<section className={`ic-section ${className}`}>{children}</section>);
 
+import { trustCopy, companyPrinciples } from "@/content/digitalTrust";
+import { TRUST_METADATA } from "@/seo/site";
+
 const texts = {
   en: {
     heroTitle: "Independent technology infrastructure ",
     heroSpan: "for regulated systems",
-    heroSub: "iCommunity develops and operates verifiable evidence infrastructure ready for audit, oversight, and regulatory compliance from the origin.",
+    heroSub: trustCopy.en.companyIntro,
     heroImgAlt: "Institutional technology infrastructure",
     missionTitle: "Our <span>mission</span>",
-    missionText: "Transform digital processes into verifiable, interoperable evidence ready for regulatory oversight. We design neutral infrastructure that enables public and private organizations to operate with evidentiary integrity from the origin.",
+    missionText: trustCopy.en.mission,
     principlesTitle: "Our <span>principles</span>",
-    principles: [
-      { icon: Shield, title: "Independence", text: "Neutral infrastructure, not dependent on specific operators." },
-      { icon: Globe2, title: "Interoperability", text: "Integration with enterprise systems and regulatory frameworks." },
-      { icon: Scale, title: "Regulatory readiness", text: "Designed for audit and oversight from its conception." },
-    ],
+    principles: companyPrinciples.en.map((p, i) => ({ ...p, icon: [Shield, Globe2, Scale][i] })),
     euTitle: "Commitment to European ",
     euSpan: "standards and regulation",
     euText: "Aligned with European regulatory frameworks and institutional projects, we develop infrastructure ready for regulated environments and public oversight.",
@@ -58,16 +57,12 @@ const texts = {
   es: {
     heroTitle: "Infraestructura tecnológica independiente ",
     heroSpan: "para sistemas regulados",
-    heroSub: "iCommunity desarrolla y opera infraestructura de evidencia verificable preparada para auditoría, supervisión y cumplimiento regulatorio desde el origen.",
+    heroSub: trustCopy.es.companyIntro,
     heroImgAlt: "Infraestructura tecnológica institucional",
     missionTitle: "Nuestra <span>misión</span>",
-    missionText: "Transformar procesos digitales en evidencia verificable, interoperable y preparada para supervisión regulatoria. Diseñamos infraestructura neutral que permite a organizaciones públicas y privadas operar con integridad probatoria desde el origen.",
+    missionText: trustCopy.es.mission,
     principlesTitle: "Nuestros <span>principios</span>",
-    principles: [
-      { icon: Shield, title: "Independencia", text: "Infraestructura neutral, no dependiente de operadores específicos." },
-      { icon: Globe2, title: "Interoperabilidad", text: "Integración con sistemas empresariales y marcos regulatorios." },
-      { icon: Scale, title: "Preparación regulatoria", text: "Diseñada para auditoría y supervisión desde su concepción." },
-    ],
+    principles: companyPrinciples.es.map((p, i) => ({ ...p, icon: [Shield, Globe2, Scale][i] })),
     euTitle: "Compromiso con estándares y ",
     euSpan: "regulación europea",
     euText: "Alineados con marcos regulatorios europeos y proyectos institucionales, desarrollamos infraestructura preparada para entornos regulados y supervisión pública.",
@@ -132,15 +127,15 @@ const Empresa = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSEO
-        title={lang === "es" ? "Quiénes somos: infraestructura de confianza" : "About Us: Regulatory Trust Infrastructure"}
-        description={lang === "es" ? "Conoce a iCommunity: empresa española que desarrolla infraestructura de evidencia verificable y sellado de tiempo para sectores regulados en Europa." : "Meet iCommunity, the Spanish company building verifiable evidence and timestamping infrastructure for regulated industries across Europe."}
+        title={TRUST_METADATA["/empresa"][lang].title}
+        description={TRUST_METADATA["/empresa"][lang].description}
         path="/empresa"
         lang={lang}
         jsonLd={[
           webPage({
             path: "/empresa",
-            name: lang === "es" ? "Quiénes somos: infraestructura de confianza" : "About Us: Regulatory Trust Infrastructure",
-            description: lang === "es" ? "Conoce a iCommunity: empresa española que desarrolla infraestructura de evidencia verificable y sellado de tiempo para sectores regulados en Europa." : "Meet iCommunity, the Spanish company building verifiable evidence and timestamping infrastructure for regulated industries across Europe.",
+            name: TRUST_METADATA["/empresa"][lang].title,
+            description: TRUST_METADATA["/empresa"][lang].description,
             lang,
             type: "AboutPage",
           }),

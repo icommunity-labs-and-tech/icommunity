@@ -27,11 +27,14 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
   return (<motion.div ref={ref} initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay }} className={className}>{children}</motion.div>);
 };
 
+import { trustCopy, partnerModels } from "@/content/digitalTrust";
+import { TRUST_METADATA } from "@/seo/site";
+
 const texts = {
   en: {
     heroTitle: "Grow your business with ",
     heroSpan: "verifiable trust",
-    heroSub: "Integrate evidence infrastructure into your platform. Add regulatory value to your clients and open new revenue streams.",
+    heroSub: trustCopy.en.partnerIntro,
     heroStats: [
       { value: "+40", label: "Active partners" },
       { value: "3", label: "Sectors covered" },
@@ -39,11 +42,7 @@ const texts = {
     ],
     heroCta: "Become a partner",
     modelTitle: "Collaboration <span>model</span>",
-    collabs: [
-      { icon: Code2, title: "Technology integration", text: "API integration with SaaS platforms, sector systems, and enterprise solutions." },
-      { icon: ShieldCheck, title: "Certification and oversight", text: "Ready for validation by certification bodies, auditors, and regulatory agencies." },
-      { icon: Landmark, title: "Institutional projects", text: "Participation in consortia, European projects, and sector regulatory frameworks." },
-    ],
+    collabs: partnerModels.en.map((p, i) => ({ ...p, icon: [Code2, ShieldCheck, Landmark][i] })),
     typesTitle: "Partner <span>types</span>",
     partnerTypes: [
       { icon: Server, title: "SaaS Platforms", desc: "Verifiable evidence integration in digital products." },
@@ -60,7 +59,7 @@ const texts = {
   es: {
     heroTitle: "Haz crecer tu negocio con ",
     heroSpan: "confianza verificable",
-    heroSub: "Integra infraestructura de evidencia en tus soluciones. Añade valor regulatorio a tus clientes y abre nuevas líneas de negocio.",
+    heroSub: trustCopy.es.partnerIntro,
     heroStats: [
       { value: "+40", label: "Partners activos" },
       { value: "3", label: "Sectores" },
@@ -68,11 +67,7 @@ const texts = {
     ],
     heroCta: "Hazte partner",
     modelTitle: "Modelo de <span>colaboración</span>",
-    collabs: [
-      { icon: Code2, title: "Integración tecnológica", text: "Integración API con plataformas SaaS, sistemas sectoriales y soluciones empresariales." },
-      { icon: ShieldCheck, title: "Certificación y supervisión", text: "Listo para validación por organismos de certificación, auditores y agencias regulatorias." },
-      { icon: Landmark, title: "Proyectos institucionales", text: "Participación en consorcios, proyectos europeos y marcos regulatorios sectoriales." },
-    ],
+    collabs: partnerModels.es.map((p, i) => ({ ...p, icon: [Code2, ShieldCheck, Landmark][i] })),
     typesTitle: "Tipos de <span>partner</span>",
     partnerTypes: [
       { icon: Server, title: "Plataformas SaaS", desc: "Integración de evidencia verificable en productos digitales." },
@@ -112,15 +107,15 @@ const Partners = () => {
   return (
     <div className="min-h-screen bg-background">
       <PageSEO
-        title={lang === "es" ? "Programa de partners e integradores" : "Partner Program for Integrators"}
-        description={lang === "es" ? "Únete al ecosistema de partners de iCommunity: integradores tecnológicos, entidades certificadoras, plataformas SaaS y administraciones públicas." : "Join the iCommunity partner ecosystem: technology integrators, certification bodies, SaaS platforms and public administrations."}
+        title={TRUST_METADATA["/partners"][lang].title}
+        description={TRUST_METADATA["/partners"][lang].description}
         path="/partners"
         lang={lang}
         jsonLd={[
           webPage({
             path: "/partners",
-            name: lang === "es" ? "Programa de partners e integradores" : "Partner Program for Integrators",
-            description: lang === "es" ? "Únete al ecosistema de partners de iCommunity: integradores tecnológicos, entidades certificadoras, plataformas SaaS y administraciones públicas." : "Join the iCommunity partner ecosystem: technology integrators, certification bodies, SaaS platforms and public administrations.",
+            name: TRUST_METADATA["/partners"][lang].title,
+            description: TRUST_METADATA["/partners"][lang].description,
             lang,
             type: "WebPage",
           }),

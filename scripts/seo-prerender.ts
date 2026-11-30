@@ -17,7 +17,11 @@ import {
   STATIC_ROUTES,
   LEGACY_INTERNAL_REDIRECTS,
   canonicalUrl,
+  seoTitle,
 } from "../src/seo/site";
+import { staticTrustContent } from "../src/seo/staticTrustContent";
+import { ecosystemProducts } from "../src/content/digitalTrust";
+import { webPage, breadcrumbs, productList } from "../src/lib/structuredData";
 import { articles } from "../src/content/articles";
 import { loadBlogPosts } from "./loadBlogPosts";
 
@@ -27,11 +31,14 @@ const esc = (s: string) =>
 const NAV = `<nav><a href="/">iCommunity</a> · <a href="/soluciones">Solutions</a> · <a href="/partners">Partners</a> · <a href="/recursos">Resources</a> · <a href="/empresa">About</a> · <a href="/blog">Blog</a></nav>`;
 const FOOTER_GUIDES = `<footer><a href="/recursos/pasaporte-digital-de-producto-dpp">Digital Product Passport</a> · <a href="/recursos/ai-act-datos-personales-llm">AI Act &amp; personal data</a> · <a href="/recursos/trazabilidad-documental">Document traceability</a> · <a href="/recursos/verifactu-blockchain">Verifactu</a></footer>`;
 
-function setHead(html: string, o: { title: string; description: string; path: string; type?: string; jsonLd?: object[] }) {
+function setHead(html: string, o: { title: string; description: string; path: string; type?: string; lang?: string; jsonLd?: object[] }) {
   const url = canonicalUrl(o.path);
-  const t = esc(o.title);
+  const t = esc(seoTitle(o.title));
+  const lang = o.lang ?? "en";
   const d = esc(o.description);
   let out = html
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace(/<meta property="og:locale"[^>]*>/, `<meta property="og:locale" data-rh="true" content="${lang === "es" ? "es_ES" : "en_GB"}" />`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" data-rh="true" content="${d}" />`)
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" data-rh="true" content="${t}" />`)
@@ -42,7 +49,7 @@ function setHead(html: string, o: { title: string; description: string; path: st
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" data-rh="true" href="${url}" />`);
   if (o.type) out = out.replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" data-rh="true" content="${o.type}" />`);
   if (o.jsonLd?.length) {
-    const scripts = o.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n");
+    const scripts = o.jsonLd.map((j) => `<script type="application/ld+json" data-rh="true">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n");
     out = out.replace("</head>", `${scripts}\n</head>`);
   }
   return out;
@@ -94,7 +101,7 @@ export function seoPrerender(): Plugin {
       let count = 0;
 
       for (const r of STATIC_ROUTES) {
-        const body =
+        const body = staticTrustContent(r.path) ?? (
           `<h1>${esc(r.h1)}</h1><p>${esc(r.description)}</p>` +
           (r.path === "/soluciones"
             ? `<ul><li><a href="https://certypass.com/">CertyPass</a> — <a href="/recursos/pasaporte-digital-de-producto-dpp">Digital Product Passport guide</a></li><li><a href="https://privaro.ai">Privaro</a> — <a href="/recursos/ai-act-datos-personales-llm">AI Act and personal data in LLMs</a></li><li><a href="https://musicdibs.com/">MusicDibs</a></li><li><a href="https://certyfile.com/">CertyFile</a> — <a href="/recursos/trazabilidad-documental">Document traceability</a></li></ul>`
@@ -104,8 +111,11 @@ export function seoPrerender(): Plugin {
             : "") +
           (r.path === "/blog"
             ? `<ul>${blogPosts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title.en)}</a> (${p.date})</li>`).join("")}</ul>`
-            : "");
-        write(outDir, r.path, setPrerenderBody(setHead(template, r), body));
+            : ""));
+        const jsonLd = [webPage({ path: r.path, name: r.title, description: r.description, lang: "en", type: r.path === "/empresa" ? "AboutPage" : r.path === "/soluciones" ? "CollectionPage" : "WebPage" })];
+        if (r.path !== "/") jsonLd.push(breadcrumbs([{ name: "Home", path: "/" }, { name: r.h1, path: r.path }]));
+        if (r.path === "/soluciones") jsonLd.push(productList(ecosystemProducts.map((p) => ({ ...p, description: p.description.en }))));
+        write(outDir, r.path, setPrerenderBody(setHead(template, { ...r, jsonLd }), body));
         count++;
       }
 
@@ -127,8 +137,8 @@ export function seoPrerender(): Plugin {
           `<h2>Related guides</h2><ul>` +
           (a.related ?? [])
             .map((slug) => articles.find((x) => x.slug === slug))
-            .filter(Boolean)
-            .map((x) => `<li><a href="/recursos/${x!.slug}">${esc(x!.title.en)}</a></li>`)
+            .filter((x): x is (typeof articles)[number] => Boolean(x))
+            .map((x) => `<li><a href="/recursos/${x.slug}">${esc(x.title.en)}</a></li>`)
             .join("") +
           `</ul>`;
         const jsonLd = [
@@ -168,7 +178,7 @@ export function seoPrerender(): Plugin {
             publisher: { "@id": `${SITE_URL}/#organization` },
           },
         ];
-        write(outDir, path, setPrerenderBody(setHead(template, { title: `${p.title[l]} — iCommunity`, description: p.description[l], path, type: "article", jsonLd }), body));
+        write(outDir, path, setPrerenderBody(setHead(template, { title: `${p.title[l]} — iCommunity`, description: p.description[l], path, lang: l, type: "article", jsonLd }), body));
         count++;
       }
 

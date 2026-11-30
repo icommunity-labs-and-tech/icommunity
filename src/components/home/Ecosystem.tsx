@@ -7,6 +7,8 @@ import logoPrivaro from "@/assets/logo-privaro.png";
 import logoMusicdibs from "@/assets/logo-musicdibs.png";
 import logoCertyfile from "@/assets/logo-certyfile.png.asset.json";
 
+import { ecosystemProducts } from "@/content/digitalTrust";
+
 const texts = {
   en: {
     title: "Solutions built on <span>iCommunity</span>",
@@ -30,19 +32,19 @@ const texts = {
       },
       {
         id: "musicdibs",
-        eyebrow: "MusicDibs",
+        eyebrow: "Musicdibs",
         title: "Music Rights Registration",
         desc: "Registration and verification of copyright for musical works with traceable evidence.",
         tag: "Built on iCommunity",
-        cta: "Go to MusicDibs",
+        cta: "Go to Musicdibs",
       },
       {
         id: "certyfile",
-        eyebrow: "CertyFile",
+        eyebrow: "Certyfile",
         title: "Document Certification",
         desc: "Certify the integrity and date of your files with traceable evidence and a verifiable timestamp.",
         tag: "Built on iCommunity",
-        cta: "Go to CertyFile",
+        cta: "Go to Certyfile",
       },
     ],
     bottom: "One integration. Multiple regulatory solutions.",
@@ -69,19 +71,19 @@ const texts = {
       },
       {
         id: "musicdibs",
-        eyebrow: "MusicDibs",
+        eyebrow: "Musicdibs",
         title: "Registro de Derechos Musicales",
         desc: "Registro y verificación de derechos de autor de obras musicales con evidencia trazable.",
         tag: "Construido sobre iCommunity",
-        cta: "Ir a MusicDibs",
+        cta: "Ir a Musicdibs",
       },
       {
         id: "certyfile",
-        eyebrow: "CertyFile",
+        eyebrow: "Certyfile",
         title: "Certificación de Documentos",
         desc: "Certifica la integridad y la fecha de tus archivos con evidencia trazable y sellado de tiempo verificable.",
         tag: "Construido sobre iCommunity",
-        cta: "Ir a CertyFile",
+        cta: "Ir a Certyfile",
       },
     ],
     bottom: "Una única integración. Múltiples soluciones regulatorias.",
@@ -184,7 +186,7 @@ const Ecosystem = () => {
 
               {/* Description */}
               <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-[260px]">
-                {product.desc}
+                {ecosystemProducts.find((p) => p.id === product.id)?.description[lang] ?? product.desc}
               </p>
 
               {/* CTA */}

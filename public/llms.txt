@@ -1,38 +1,48 @@
 # iCommunity
 
-> iCommunity develops and operates independent regulatory trust infrastructure for verifiable evidence, audit compliance and digital product passports in regulated environments. Built on distributed ledger technology, our platform enables organizations to prove integrity from the origin.
+> iCommunity Digital Trust Infrastructure provides verifiable evidence, data integrity and traceability for audit-ready digital records through its iBS enterprise Blockchain Evidence API.
 
-## Pages
+iCommunity is the infrastructure provider. iBS is its enterprise Blockchain Evidence API, not the ICOM token. It combines hashing (cryptographic fingerprints), timestamping and blockchain anchoring to make records verifiable against original data and support traceable event histories and audits. Evidence supports audit and compliance work; it does not automatically establish regulatory compliance or guarantee legal admissibility. Timestamping does not imply qualified eIDAS trust-service status.
 
-- [Homepage](/): Independent regulatory trust infrastructure — how it works, use cases, success stories and ecosystem overview.
-- [Solutions](/soluciones): Product suite built on iCommunity infrastructure — CertyPass (Digital Product Passport / ESPR), Privaro (AI compliance gateway) and MusicDibs (digital rights verification).
-- [Partners](/partners): Partner ecosystem, collaboration models and types of partners (SaaS platforms, certification bodies, technology integrators, public administrations, European projects).
-- [Company](/empresa): About iCommunity — mission, principles, commitment to European standards and contact form.
-- [Legal Notice](/legal): Privacy policy, legal notice and cookie policy of iCommunity Labs & Tech S.L.
-- [Terms of Service](/terminos): Service conditions based on EU regulation (Directive 2011/83/EU, GDPR, DSA).
-- [Refund Policy](/reembolsos): Refund and withdrawal policy compliant with EU consumer law.
-- [Resources](/recursos): Practical guides on blockchain use cases, payment tokenization and real estate tokenization.
-- [Blockchain use cases for business](/recursos/casos-de-uso-blockchain): Practical guide — traceability, payment tokenization, IP & royalties, real estate, public sector.
-- [Blockchain payment tokenization](/recursos/tokenizacion-de-pagos): How payment tokenization works on blockchain, benefits and MiCA compliance.
-- [Real estate tokenization](/recursos/tokenizacion-inmobiliaria): How to tokenize a real estate asset — process, benefits, MiCA and Spanish regulation.
-- [Digital Product Passport (DPP) guide](/recursos/pasaporte-digital-de-producto-dpp): EU ESPR regulation — affected products, timeline, required data and how to implement the DPP with verifiable evidence.
-- [Implementing the DPP](/recursos/desafios-implementacion-dpp): Supplier data, interoperability, long-term integrity, costs and access control.
-- [Environmental impact of the DPP](/recursos/impacto-ambiental-dpp): Recycling, repair, unsold-goods destruction ban and verifiable environmental claims.
-- [Verifactu and blockchain](/recursos/verifactu-blockchain): Spanish AEAT Verifactu requirements, 2027 timeline and adding verifiable evidence to invoicing records.
-- [AI Act and personal data in LLMs](/recursos/ai-act-datos-personales-llm): AI Act timeline after the Digital Omnibus, GDPR overlap and a governance-gateway architecture to keep PII out of LLMs.
-- [Document traceability](/recursos/trazabilidad-documental): Proving document integrity and date in audits with hashing, eIDAS timestamps and blockchain evidence.
-- [Funded Projects](/financiacion): European and nationally funded projects — PRTR 2025, DATIA, Cervera, NEOTEC and youth employment programs.
+CertyPass, Privaro, Certyfile and Musicdibs are distinct products presented on the iCommunity infrastructure ecosystem. Their relationships and capabilities are described on the existing solutions page. Spanish and English share the same canonical URLs; the visible language depends on the reader's language preference. There are no separate language-path URLs.
 
-## Solutions
+## Infrastructure and company
 
-- **CertyPass** — Digital Product Passport based on verifiable evidence, compliant with European ESPR regulation.
-- **Privaro** — Compliance and data anonymization gateway for regulated AI systems.
-- **MusicDibs** — Digital rights and copyright verification platform for the music industry.
+- [iCommunity](https://icommunity.io/): Digital Trust Infrastructure, use cases, evidence lifecycle and ecosystem.
+- [iBS enterprise Blockchain Evidence API](https://icommunity.io/#trust-architecture): Hashing, timestamping, blockchain anchoring, data integrity verification, traceability and audit-ready records; provided by iCommunity.
+- [Solutions](https://icommunity.io/soluciones): Product relationships and links to official websites.
+- [Company](https://icommunity.io/empresa): Mission, independence, interoperability and contact.
+- [Partners](https://icommunity.io/partners): API integration, certification and oversight, institutional collaboration and partner types.
 
-## Contact
+## Products and verified documentation
 
-- Website: https://icommunity.io
-- Web ICOM: https://icom.icommunity.io
-- Email: hello@icommunity.io
-- Address: Calle Colmenares, 3 – Bajo Dcha, 28014 Madrid, Spain
-- CIF: B88350897
+- [CertyPass](https://certypass.com/): Digital Product Passport for product traceability and verifiable product records in the context of ESPR requirements.
+- [Privaro](https://privaro.ai/): Privacy and data governance for AI, anonymization of sensitive data and traceable evidence.
+- [Privaro documentation](https://privaro.ai/docs): Official documentation for Privaro's PII detection API and LLM proxy; not iBS API documentation.
+- [Privaro API reference](https://privaro.ai/docs/api): Official Privaro API reference; not iBS API documentation.
+- [Certyfile](https://certyfile.com/): Document certification and verification of file integrity and date.
+- [Musicdibs](https://musicdibs.com/): Music rights registration and verification with traceable evidence.
+
+## Resources
+
+- [Resources and guides](https://icommunity.io/recursos): Existing educational guides on blockchain evidence and enterprise use cases.
+- [Blockchain use cases for business](https://icommunity.io/recursos/casos-de-uso-blockchain): Practical guide — traceability, payment tokenization, IP & royalties, real estate, public sector.
+- [Blockchain payment tokenization](https://icommunity.io/recursos/tokenizacion-de-pagos): How payment tokenization works on blockchain, benefits and regulatory considerations.
+- [Real estate tokenization](https://icommunity.io/recursos/tokenizacion-inmobiliaria): How to tokenize a real estate asset — process, benefits, MiCA and Spanish regulation.
+- [Digital Product Passport (DPP) guide](https://icommunity.io/recursos/pasaporte-digital-de-producto-dpp): EU ESPR regulation — affected products, timeline, required data and how to implement the DPP with verifiable evidence.
+- [Implementing the DPP](https://icommunity.io/recursos/desafios-implementacion-dpp): Supplier data, interoperability, long-term integrity, costs and access control.
+- [Environmental impact of the DPP](https://icommunity.io/recursos/impacto-ambiental-dpp): Recycling, repair, unsold-goods destruction ban and verifiable environmental claims.
+- [Verifactu and blockchain](https://icommunity.io/recursos/verifactu-blockchain): Spanish AEAT Verifactu requirements, 2027 timeline and adding verifiable evidence to invoicing records.
+- [AI Act and personal data in LLMs](https://icommunity.io/recursos/ai-act-datos-personales-llm): AI Act timeline after the Digital Omnibus, GDPR overlap and a governance-gateway architecture to keep PII out of LLMs.
+- [Document traceability](https://icommunity.io/recursos/trazabilidad-documental): Proving document integrity and date in audits with hashing, timestamping and blockchain evidence.
+
+## Blog
+
+- [iCommunity blog](https://icommunity.io/blog): Articles, success stories and company news; original dates are retained for imported posts.
+
+## Optional
+
+- [Legal notice](https://icommunity.io/legal): Legal notice, privacy and cookies.
+- [Terms of service](https://icommunity.io/terminos): Service conditions.
+- [Refund policy](https://icommunity.io/reembolsos): Refund and withdrawal policy.
+- [Funded projects](https://icommunity.io/financiacion): European and nationally funded projects.

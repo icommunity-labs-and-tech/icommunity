@@ -1,5 +1,7 @@
 import { Helmet } from "react-helmet-async";
-import { BASE_URL, type JsonLd } from "@/lib/structuredData";
+import { type JsonLd } from "@/lib/structuredData";
+
+import { canonicalUrl, seoTitle } from "@/seo/site";
 
 interface PageSEOProps {
   title: string;
@@ -10,14 +12,10 @@ interface PageSEOProps {
   jsonLd?: JsonLd[];
 }
 
-const SUFFIX = " — iCommunity";
-const MAX_TITLE = 60;
-
 const PageSEO = ({ title, description, path = "/", lang = "en", ogType = "website", jsonLd = [] }: PageSEOProps) => {
   // Trailing slash only for the root, so every URL has one canonical form.
-  const canonical = path === "/" ? `${BASE_URL}/` : `${BASE_URL}${path.replace(/\/+$/, "")}`;
-  const fullTitle =
-    title.includes("iCommunity") || title.length + SUFFIX.length > MAX_TITLE ? title : `${title}${SUFFIX}`;
+  const canonical = canonicalUrl(path);
+  const fullTitle = seoTitle(title);
 
   return (
     <Helmet>

@@ -10,3 +10,6 @@
 - Blog images go to the private `blog-images` bucket and are referenced by long-lived signed URLs. Why: the workspace blocks public buckets.
 - Scheduled blog posts use `status='scheduled'` + `publish_at`; they become public by derivation (RLS and queries treat `scheduled` with `publish_at <= now()` as published), with no cron job. Why: avoids a polling job and keeps publish time exact.
 - Blog AI (ideas, trend search, articles, covers) lives in the single `blog-ai` function; bulk generation runs one post at a time from the browser (`src/lib/blogAutomation.ts`). Why: avoids function time limits and keeps one AI entry point.
+
+- Current trust definitions and ecosystem relationships live in dependency-free `src/content/digitalTrust.ts`; primary-route metadata lives in `src/seo/site.ts` and summaries in `src/seo/staticTrustContent.ts`. Why: runtime and prerender use equivalent public facts without browser-only imports.
+- iBS SoftwareApplication is defined once in the static entity graph at `https://icommunity.io/#ibs`, with its provider referencing the Organization; ecosystem entries use SoftwareApplication without invented offers or ratings. Why: identify software honestly without implying unverified commercial or trust-service status.

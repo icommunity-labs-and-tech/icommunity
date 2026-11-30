@@ -2,61 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://icommunity.io/</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://icommunity.io/soluciones</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://icommunity.io/partners</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://icommunity.io/empresa</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://icommunity.io/recursos</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://icommunity.io/blog</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://icommunity.io/financiacion</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://icommunity.io/legal</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://icommunity.io/terminos</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://icommunity.io/reembolsos</loc>
-    <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -112,6 +102,30 @@
     <loc>https://icommunity.io/recursos/trazabilidad-documental</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/blog/como-musicdibs-protege-tus-derechos-de-autor-caso-de-exito-en-la-industria-music-e9z1</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/blog/privaro-y-la-proteccion-de-datos-personales-ia-para-cumplir-el-rgpd-en-empresas-awkg</loc>
+    <lastmod>2026-10-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/blog/certificacion-de-documentos-electronicos-claves-para-cumplir-con-eidas-2-y-garan-lcho</loc>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/blog/como-el-pasaporte-digital-de-producto-mejora-la-trazabilidad-en-la-cadena-de-sum-p5un</loc>
+    <lastmod>2026-10-13</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>

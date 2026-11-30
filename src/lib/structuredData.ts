@@ -1,7 +1,7 @@
 // Schema.org JSON-LD builders. Organization and WebSite live statically in
 // index.html; pages reference them by @id to avoid duplicated entities.
 
-import { SITE_URL } from "@/seo/site";
+import { SITE_URL } from "../seo/site";
 
 export const BASE_URL = SITE_URL;
 export const ORG_ID = `${BASE_URL}/#organization`;
@@ -72,21 +72,13 @@ export const productList = (
     "@type": "ListItem",
     position: i + 1,
     item: {
-      "@type": "Product",
+      "@type": "SoftwareApplication",
+      "@id": `${p.url.replace(/\/+$/, "")}/#software`,
       name: p.name,
       description: p.description,
       url: p.url,
-      category: p.category,
-      brand: { "@type": "Brand", name: p.name },
-      manufacturer: { "@id": ORG_ID },
-      // Quote-based B2B pricing: Offer without price is valid and clears the
-      // "must specify offers, review or aggregateRating" error.
-      offers: {
-        "@type": "Offer",
-        url: p.url,
-        availability: "https://schema.org/InStock",
-        businessFunction: "https://schema.org/Sell",
-      },
+      applicationCategory: p.category,
+      provider: { "@id": ORG_ID },
     },
   })),
 });

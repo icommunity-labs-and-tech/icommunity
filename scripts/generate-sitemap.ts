@@ -9,10 +9,8 @@ import { loadBlogPosts } from "./loadBlogPosts";
 
 const blogPosts = await loadBlogPosts();
 
-const today = new Date().toISOString().slice(0, 10);
-
 const entries = [
-  ...STATIC_ROUTES.map((r) => ({ loc: canonicalUrl(r.path), lastmod: today, changefreq: r.changefreq, priority: r.priority })),
+  ...STATIC_ROUTES.map((r) => ({ loc: canonicalUrl(r.path), changefreq: r.changefreq, priority: r.priority })),
   ...articles.map((a) => ({
     loc: canonicalUrl(`/recursos/${a.slug}`),
     lastmod: a.date,
@@ -32,7 +30,7 @@ const xml = [
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
   ...entries.map(
     (e) =>
-      `  <url>\n    <loc>${e.loc}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
+      `  <url>\n    <loc>${e.loc}</loc>\n${"lastmod" in e ? `    <lastmod>${e.lastmod}</lastmod>\n` : ""}    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
   ),
   `</urlset>`,
 ].join("\n");

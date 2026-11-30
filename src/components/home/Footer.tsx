@@ -11,8 +11,8 @@ import { useLanguage } from "@/i18n/LanguageContext";
 const solutionsLinks = [
   { label: "CertyPass", href: "https://certypass.com" },
   { label: "Privaro", href: "https://privaro.ai" },
-  { label: "MusicDibs", href: "https://musicdibs.com" },
-  { label: "CertyFile", href: "https://certyfile.com" },
+  { label: "Musicdibs", href: "https://musicdibs.com" },
+  { label: "Certyfile", href: "https://certyfile.com" },
 ];
 
 type FooterLink = { label: string; href?: string; external?: boolean; route?: string; anchor?: string; isSolutionsDropdown?: boolean };
@@ -35,7 +35,7 @@ const texts = {
         { label: "Verifactu", route: "/recursos/verifactu-blockchain" },
       ] as FooterLink[] },
       { title: "Token ICOM", links: [{ label: "Web ICOM", href: "https://icom.icommunity.io/", external: true }] as FooterLink[] },
-      { title: "Legal", links: [{ label: "Legal notice", route: "/legal" }, { label: "Privacy", route: "/legal" }, { label: "Cookies", route: "/legal#cookies" }, { label: "Terms of service", route: "/terms" }, { label: "Refund policy", route: "/refunds" }, { label: "Funding", route: "/financiacion" }] as FooterLink[] },
+      { title: "Legal", links: [{ label: "Legal notice", route: "/legal" }, { label: "Privacy", route: "/legal" }, { label: "Cookies", route: "/legal#cookies" }, { label: "Terms of service", route: "/terminos" }, { label: "Refund policy", route: "/reembolsos" }, { label: "Funding", route: "/financiacion" }] as FooterLink[] },
     ],
     coFunded: "Co-funded projects",
     cdtiAlt: "CDTI – Ministry of Science and Innovation",

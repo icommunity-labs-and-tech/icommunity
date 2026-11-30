@@ -4,13 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>iCommunity | Verifiable Evidence for Audits</title>
-    <meta name="description" data-rh="true" content="Prove compliance with traceable, timestamped evidence that stands up to audits. Trust infrastructure for regulated industries. Request a demo.">
+    <title>iCommunity Digital Trust Infrastructure | iBS API</title>
+    <meta name="description" data-rh="true" content="iCommunity Digital Trust Infrastructure: iBS enterprise Blockchain Evidence API for verifiable evidence, hashing, timestamping, data integrity and audit-ready records.">
     <meta name="author" content="iCommunity Labs & Tech S.L." />
 
     <link rel="canonical" data-rh="true" href="https://icommunity.io/" />
     <meta property="og:type" data-rh="true" content="website" />
     <meta property="og:url" data-rh="true" content="https://icommunity.io/" />
+    <meta property="og:locale" data-rh="true" content="en_GB" />
     <meta property="og:site_name" content="iCommunity" />
     <meta property="og:image" content="https://icommunity.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -19,47 +20,95 @@
     <meta name="twitter:image" content="https://icommunity.io/og-image.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:title" data-rh="true" content="iCommunity | Verifiable Evidence for Audits">
-  <meta name="twitter:title" data-rh="true" content="iCommunity | Verifiable Evidence for Audits">
-  <meta property="og:description" data-rh="true" content="Prove compliance with traceable, timestamped evidence that stands up to audits. Trust infrastructure for regulated industries. Request a demo.">
-  <meta name="twitter:description" data-rh="true" content="Prove compliance with traceable, timestamped evidence that stands up to audits. Trust infrastructure for regulated industries. Request a demo.">
+  <meta property="og:title" data-rh="true" content="iCommunity Digital Trust Infrastructure | iBS API">
+  <meta name="twitter:title" data-rh="true" content="iCommunity Digital Trust Infrastructure | iBS API">
+  <meta property="og:description" data-rh="true" content="iCommunity Digital Trust Infrastructure: iBS enterprise Blockchain Evidence API for verifiable evidence, hashing, timestamping, data integrity and audit-ready records.">
+  <meta name="twitter:description" data-rh="true" content="iCommunity Digital Trust Infrastructure: iBS enterprise Blockchain Evidence API for verifiable evidence, hashing, timestamping, data integrity and audit-ready records.">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://icommunity.io/#organization",
-        "name": "iCommunity Labs & Tech S.L.",
-        "alternateName": "iCommunity",
-        "url": "https://icommunity.io/",
-        "logo": { "@type": "ImageObject", "url": "https://icommunity.io/logo.png" },
-        "email": "hello@icommunity.io",
-        "description": "Independent regulatory trust infrastructure for verifiable evidence and audit compliance in regulated environments.",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Calle Colmenares, 3 – Bajo Dcha",
-          "addressLocality": "Madrid",
-          "postalCode": "28014",
-          "addressCountry": "ES"
-        },
-        "sameAs": ["https://www.linkedin.com/company/icommunity-baas", "https://noticias.icommunity.io/"],
-        "brand": [
-          { "@type": "Brand", "name": "Privaro", "url": "https://privaro.ai" },
-          { "@type": "Brand", "name": "CertyPass" },
-          { "@type": "Brand", "name": "MusicDibs", "url": "https://musicdibs.com" }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://icommunity.io/#organization",
+      "name": "iCommunity Labs & Tech S.L.",
+      "alternateName": "iCommunity",
+      "url": "https://icommunity.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://icommunity.io/logo.png"
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://icommunity.io/#website",
-        "name": "iCommunity",
-        "url": "https://icommunity.io/",
-        "inLanguage": ["es-ES", "en"],
-        "publisher": { "@id": "https://icommunity.io/#organization" }
+      "email": "hello@icommunity.io",
+      "description": "iCommunity Digital Trust Infrastructure provides verifiable evidence, hashing, timestamping, data integrity and traceability for audit-ready records.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle Colmenares, 3 – Bajo Dcha",
+        "addressLocality": "Madrid",
+        "postalCode": "28014",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/icommunity-baas",
+        "https://noticias.icommunity.io/"
+      ],
+      "brand": [
+        {
+          "@type": "Brand",
+          "name": "CertyPass",
+          "url": "https://certypass.com/"
+        },
+        {
+          "@type": "Brand",
+          "name": "Privaro",
+          "url": "https://privaro.ai/"
+        },
+        {
+          "@type": "Brand",
+          "name": "Certyfile",
+          "url": "https://certyfile.com/"
+        },
+        {
+          "@type": "Brand",
+          "name": "Musicdibs",
+          "url": "https://musicdibs.com/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://icommunity.io/#website",
+      "name": "iCommunity",
+      "url": "https://icommunity.io/",
+      "inLanguage": [
+        "es-ES",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://icommunity.io/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://icommunity.io/#ibs",
+      "name": "iBS",
+      "alternateName": "iBS enterprise Blockchain Evidence API",
+      "url": "https://icommunity.io/#trust-architecture",
+      "applicationCategory": "DeveloperApplication",
+      "description": "The enterprise Blockchain Evidence API of iCommunity Digital Trust Infrastructure: hashing, timestamping and blockchain anchoring for verifiable evidence, data integrity, traceability and audit-ready records.",
+      "provider": {
+        "@id": "https://icommunity.io/#organization"
+      },
+      "featureList": [
+        "Hashing",
+        "Timestamping",
+        "Blockchain anchoring",
+        "Data integrity verification",
+        "Traceability",
+        "Audit-ready evidence records"
+      ]
+    }
+  ]
+}
   </script>
   <link rel="alternate" type="application/rss+xml" title="Blog de iCommunity (RSS)" href="/rss.xml" />
     <link rel="alternate" type="application/atom+xml" title="Blog de iCommunity (Atom)" href="/atom.xml" />
