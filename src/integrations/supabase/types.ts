@@ -16,53 +16,54 @@ export type Database = {
     Tables: {
       blog_posts: {
         Row: {
-          blocks: Json
+          blocks: NonNullable<Json>
           cover_url: string | null
           created_at: string
           created_by: string | null
           date: string
-          description: Json
+          description: NonNullable<Json>
           id: string
           kind: string
           publish_at: string | null
           reading_minutes: number
           slug: string
           status: string
-          title: Json
+          title: NonNullable<Json>
           translated: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          blocks?: Json
+          blocks?: NonNullable<Json>
           cover_url?: string | null
           created_at?: string
           created_by?: string | null
           date?: string
-          description?: Json
+          description?: NonNullable<Json>
           id?: string
           kind?: string
           publish_at?: string | null
           reading_minutes?: number
           slug: string
           status?: string
-          title?: Json
+          title?: NonNullable<Json>
           translated?: boolean
           updated_at?: string
         }
         Update: {
-          blocks?: Json
+          blocks?: NonNullable<Json>
           cover_url?: string | null
           created_at?: string
           created_by?: string | null
           date?: string
-          description?: Json
+          description?: NonNullable<Json>
           id?: string
           kind?: string
           publish_at?: string | null
           reading_minutes?: number
           slug?: string
           status?: string
-          title?: Json
+          title?: NonNullable<Json>
           translated?: boolean
           updated_at?: string
         }
@@ -76,6 +77,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
