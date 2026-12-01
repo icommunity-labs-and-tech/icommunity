@@ -14,22 +14,22 @@ const texts = {
     resultsLabel: "Results",
     coreTitle: "iCommunity Trust Layer",
     coreDesc: "Independent layer that certifies digital events through:",
-    features: ["Cryptographic hash", "Timestamp", "Immutable record", "Traceable evidence"],
+    features: ["Cryptographic fingerprint", "Certification timestamp", "Evidence record", "Traceable events"],
     badges: ["API-first", "Audit-ready", "Independent"],
-    bottom: "A single integration turns any digital event into verifiable evidence for third parties and regulators.",
+    bottom: "The iBS API helps turn digital events into verifiable evidence for third-party review.",
     processes: [
       { icon: Fingerprint, title: "Digital identity", desc: "User verification and onboarding" },
       { icon: Landmark, title: "Public administration", desc: "Digital procedures and records" },
-      { icon: Building2, title: "Financial systems", desc: "Regulated operations and compliance" },
+      { icon: Building2, title: "Financial systems", desc: "Regulated operations and evidence workflows" },
       { icon: Boxes, title: "Supply chain", desc: "Origin and transport traceability" },
-      { icon: BrainCircuit, title: "AI platforms", desc: "Algorithmic decision auditing" },
+      { icon: BrainCircuit, title: "AI platforms", desc: "Evidence for algorithmic decision review" },
     ],
     results: [
-      { icon: FileCheck, title: "Verifiable evidence", desc: "Exportable cryptographic proof" },
-      { icon: ClipboardCheck, title: "Automatic audit", desc: "Record ready for inspection" },
-      { icon: Eye, title: "Regulatory oversight", desc: "Demonstrable regulatory compliance" },
-      { icon: Globe, title: "Public verification", desc: "Validation by independent third parties" },
-      { icon: RefreshCw, title: "Continuous compliance", desc: "Real-time monitoring and alerts" },
+      { icon: FileCheck, title: "Verifiable evidence", desc: "Cryptographic fingerprint and certification data" },
+      { icon: ClipboardCheck, title: "Audit support", desc: "Retrievable evidence and event history" },
+      { icon: Eye, title: "Regulatory oversight", desc: "Evidence context for review" },
+      { icon: Globe, title: "External verification", desc: "Checker or explorer links where available" },
+      { icon: RefreshCw, title: "Event integration", desc: "Documented certification and signature events" },
     ],
   },
   es: {
@@ -39,22 +39,22 @@ const texts = {
     resultsLabel: "Resultados",
     coreTitle: "iCommunity Trust Layer",
     coreDesc: "Capa independiente que certifica eventos digitales mediante:",
-    features: ["Hash criptográfico", "Sellado de tiempo", "Registro inmutable", "Evidencia exportable"],
+    features: ["Huella criptográfica", "Sellado de certificación", "Registro de evidencia", "Eventos trazables"],
     badges: ["API-first", "Audit-ready", "Independiente"],
-    bottom: "Una sola integración convierte cualquier evento digital en evidencia verificable para terceros y reguladores.",
+    bottom: "La API iBS ayuda a convertir eventos digitales en evidencia verificable para revisión por terceros.",
     processes: [
       { icon: Fingerprint, title: "Identidad digital", desc: "Verificación de usuarios y onboarding" },
       { icon: Landmark, title: "Administración pública", desc: "Trámites y registros digitales" },
-      { icon: Building2, title: "Sistemas financieros", desc: "Operaciones reguladas y compliance" },
+      { icon: Building2, title: "Sistemas financieros", desc: "Operaciones reguladas y flujos de evidencia" },
       { icon: Boxes, title: "Cadena de suministro", desc: "Trazabilidad de origen y transporte" },
-      { icon: BrainCircuit, title: "Plataformas de IA", desc: "Auditoría de decisiones algorítmicas" },
+      { icon: BrainCircuit, title: "Plataformas de IA", desc: "Evidencia para revisar decisiones algorítmicas" },
     ],
     results: [
-      { icon: FileCheck, title: "Evidencia verificable", desc: "Prueba criptográfica exportable" },
-      { icon: ClipboardCheck, title: "Auditoría automática", desc: "Registro listo para inspección" },
-      { icon: Eye, title: "Supervisión regulatoria", desc: "Cumplimiento regulatorio demostrable" },
-      { icon: Globe, title: "Verificación pública", desc: "Validación por terceros independientes" },
-      { icon: RefreshCw, title: "Cumplimiento continuo", desc: "Monitorización en tiempo real y alertas" },
+      { icon: FileCheck, title: "Evidencia verificable", desc: "Huella criptográfica y datos de certificación" },
+      { icon: ClipboardCheck, title: "Apoyo a auditoría", desc: "Evidencia e historial de eventos recuperables" },
+      { icon: Eye, title: "Supervisión regulatoria", desc: "Contexto de evidencia para revisión" },
+      { icon: Globe, title: "Verificación externa", desc: "Enlaces de verificación o explorador cuando estén disponibles" },
+      { icon: RefreshCw, title: "Integración de eventos", desc: "Eventos documentados de certificación y firma" },
     ],
   },
 };
@@ -119,7 +119,7 @@ const Segments = () => {
                 ))}
               </div>
               <div className="flex flex-wrap justify-center gap-1.5">
-                {t.badges.map((b) => (<span key={b} className="inline-flex items-center px-2.5 py-1 rounded-md bg-primary/10 text-[10px] font-mono font-medium text-primary">{b}</span>))}
+                {t.badges.map((b) => (<span key={b} className="inline-flex items-center px-2.5 py-1 rounded-md bg-primary/10 text-[10px] font-mono font-medium text-foreground">{b}</span>))}
               </div>
             </motion.div>
           </div>

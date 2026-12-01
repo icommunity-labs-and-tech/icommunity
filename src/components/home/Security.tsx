@@ -5,24 +5,24 @@ import { useLanguage } from "@/i18n/LanguageContext";
 
 const texts = {
   en: {
-    badge: "Technical guarantees designed for regulatory audit",
-    title: "Security & <span>Compliance</span>",
-    subtitle: "Three layers of technical guarantees designed from day one to meet the requirements of regulated environments and independent audit",
+    badge: "Documented capabilities for evidence workflows",
+    title: "Evidence & <span>Auditability</span>",
+    subtitle: "iBS API capabilities for verifiable evidence and audit workflows; regulatory obligations and data governance depend on each deployment",
     layers: [
-      { icon: Fingerprint, title: "Cryptographic integrity", properties: ["SHA-512 hash per certified event", "Verifiable and independent timestamp sealing", "Immutable evidence record"] },
-      { icon: ClipboardList, title: "Auditability", properties: ["Exportable evidence in standard format", "Access observability and traceability", "Complete event history per tenant"] },
-      { icon: ShieldCheck, title: "Privacy and data governance", properties: ["Retention controls compliant with GDPR", "Logical segregation per tenant", "Granular access and deletion policies"] },
+      { icon: Fingerprint, title: "Cryptographic integrity", properties: ["Cryptographic fingerprint for certified evidence", "Certification timestamp and network data where available", "Evidence retrieval for integrity verification"] },
+      { icon: ClipboardList, title: "Auditability", properties: ["Evidence and event retrieval through the API", "Cursor-paginated event history", "Checker or explorer links where available"] },
+      { icon: ShieldCheck, title: "Integration responsibilities", properties: ["Minimize personal data submitted to the API", "Protect JWT Bearer credentials", "Define retention, access and deletion for each deployment"] },
     ],
     link: "View technical details →",
   },
   es: {
-    badge: "Garantías técnicas diseñadas para auditoría regulatoria",
-    title: "Seguridad & <span>Cumplimiento</span>",
-    subtitle: "Tres capas de garantías técnicas diseñadas desde el primer día para cumplir con los requisitos de entornos regulados y auditoría independiente",
+    badge: "Capacidades documentadas para flujos de evidencia",
+    title: "Evidencia & <span>Auditabilidad</span>",
+    subtitle: "Capacidades de la API iBS para evidencia verificable y auditoría; las obligaciones regulatorias y la gobernanza de datos dependen de cada despliegue",
     layers: [
-      { icon: Fingerprint, title: "Integridad criptográfica", properties: ["Hash SHA-512 por evento certificado", "Sellado de tiempo verificable e independiente", "Registro inmutable de evidencia"] },
-      { icon: ClipboardList, title: "Auditabilidad", properties: ["Evidencia exportable en formato estándar", "Observabilidad y trazabilidad de accesos", "Historial completo de eventos por tenant"] },
-      { icon: ShieldCheck, title: "Privacidad y gobernanza de datos", properties: ["Controles de retención conformes con GDPR", "Segregación lógica por tenant", "Políticas granulares de acceso y eliminación"] },
+      { icon: Fingerprint, title: "Integridad criptográfica", properties: ["Huella criptográfica de la evidencia certificada", "Sellado de tiempo y datos de red cuando estén disponibles", "Recuperación de evidencia para verificar su integridad"] },
+      { icon: ClipboardList, title: "Auditabilidad", properties: ["Consulta de evidencias y eventos mediante la API", "Historial de eventos con paginación por cursor", "Enlaces de verificación o explorador cuando estén disponibles"] },
+      { icon: ShieldCheck, title: "Responsabilidades de integración", properties: ["Minimizar los datos personales enviados a la API", "Proteger las credenciales JWT Bearer", "Definir retención, acceso y eliminación en cada despliegue"] },
     ],
     link: "Ver detalles técnicos →",
   },

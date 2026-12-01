@@ -11,7 +11,7 @@ const texts = {
     colLeft: "Internal systems",
     colRight: "iCommunity",
     internal: ["Modifiable logs", "Evidence storage in proprietary databases", "Manual and sample-based auditing", "Dependency on third parties"],
-    ic: ["Technology-certified logs", "Storage in decentralized repository", "Automatic and comprehensive auditing", "Ready for compliance"],
+    ic: ["Technology-certified event records", "Evidence retrieval through the iBS API", "Traceable event history for audit workflows", "Support for compliance processes"],
   },
   es: {
     title: "Un problema <span>estructural</span>",
@@ -20,7 +20,7 @@ const texts = {
     colLeft: "Sistemas internos",
     colRight: "iCommunity",
     internal: ["Logs modificables", "Almacenamiento de evidencias en bases de datos propietarias", "Auditoría manual y por muestreo", "Dependencia de terceros"],
-    ic: ["Logs certificados por tecnología", "Almacenamiento en repositorio descentralizado", "Auditoría automática e integral", "Preparado para cumplimiento"],
+    ic: ["Registros de eventos certificados tecnológicamente", "Consulta de evidencias mediante la API iBS", "Historial de eventos trazable para auditoría", "Apoyo a procesos de cumplimiento"],
   },
 };
 
@@ -43,7 +43,7 @@ const StructuralProblem = () => {
             <p className="text-base font-semibold text-muted-foreground mb-4">{t.colLeft}</p>
             <ul className="space-y-3">
               {t.internal.map((item) => (
-                <li key={item} className="flex items-center gap-2.5 text-[14px] text-muted-foreground/70">
+                <li key={item} className="flex items-center gap-2.5 text-[14px] text-muted-foreground">
                   <X className="w-4 h-4 text-destructive/60 flex-shrink-0" strokeWidth={2} />
                   {item}
                 </li>

@@ -204,15 +204,15 @@ const Blog = () => {
             {visible.map((p) => (
               <article key={p.slug} className="ic-card flex flex-col gap-4">
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="font-mono uppercase tracking-widest text-primary/80">{BLOG_KIND_LABEL[p.kind][lang]}</span>
-                  <time dateTime={p.date} className="text-muted-foreground/60">{formatDate(p.date, lang)}</time>
+                  <span className="font-mono uppercase tracking-widest text-primary">{BLOG_KIND_LABEL[p.kind][lang]}</span>
+                  <time dateTime={p.date} className="text-muted-foreground">{formatDate(p.date, lang)}</time>
                 </div>
                 <h2 className="text-lg font-semibold text-foreground leading-snug">
                   <Link to={`/blog/${p.slug}`} className="hover:text-primary transition-colors">{p.title[lang]}</Link>
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed flex-1 line-clamp-3">{p.description[lang]}</p>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/70">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                     <Clock className="w-3.5 h-3.5" />
                     {p.readingMinutes} {t.min}
                   </span>

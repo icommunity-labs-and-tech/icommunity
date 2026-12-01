@@ -16,7 +16,7 @@ export function staticTrustContent(path: string): string | undefined {
   const copy = trustCopy.en;
   if (path === "/") return `<h1>${copy.headline}</h1>${paragraph(copy.support)}
 <section id="trust-architecture"><h2>From digital events to audit-ready evidence</h2>${paragraph(copy.architecture)}${paragraph(copy.boundary)}<p><a href="/blockchain-evidence-api">Explore the iBS enterprise API</a></p>
-<ol><li>Capture: digital event recorded</li><li>Certification: hash and timestamp</li><li>Record: immutable evidence</li><li>Verification: auditable proof</li></ol></section>
+<ol><li>Capture: digital event recorded</li><li>Certification: cryptographic fingerprint and timestamp</li><li>Record: retrievable evidence</li><li>Verification: evidence for audit</li></ol></section>
 <section id="segments"><h2>Use cases</h2><p>KYC verifications, supply chain events, AI analysis and decisions.</p></section>${products()}
 <section id="cases"><h2>Success stories</h2><p>iCommunity powers document traceability in public procurement processes for the Madrid City Council.</p></section>`;
   if (path === "/soluciones") return `<h1>${copy.solutionHeading}</h1>${paragraph(copy.solutionIntro)}${products()}<section><h2>${copy.evidenceHeading}</h2>${paragraph(copy.evidenceIntro)}<p><a href="/blockchain-evidence-api">Explore the iBS API</a></p>${paragraph(copy.boundary)}<p><a href="/recursos/trazabilidad-documental">Document traceability</a> · <a href="/recursos/verifactu-blockchain">Verifactu invoicing records</a></p></section>`;

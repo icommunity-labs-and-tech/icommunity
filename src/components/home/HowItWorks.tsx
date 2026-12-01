@@ -11,7 +11,7 @@ const textsData = {
     stepLabel: "STEP",
     steps: [
       { icon: Download, step: "01", title: "Capture", desc: "Receives the verification event from your KYC provider and normalizes it into a structured payload.", input: "Event (KYC / age / interaction)", output: "Normalized payload" },
-      { icon: Lock, step: "02", title: "Certify", desc: "Automatically generates a cryptographic proof with timestamp and immutable record.", input: "Normalized payload", output: "Hash + timestamp + immutable record" },
+      { icon: Lock, step: "02", title: "Certify", desc: "Generates a cryptographic fingerprint and asynchronous certification data.", input: "Normalized payload", output: "Fingerprint + timestamp + certification data" },
       { icon: Search, step: "03", title: "Verify / Audit", desc: "Query the public verifier or export the complete evidence for any audit.", input: "Evidence Receipt", output: "Public verification + audit export" },
     ],
     receiptStatuses: {
@@ -28,7 +28,7 @@ const textsData = {
     stepLabel: "PASO",
     steps: [
       { icon: Download, step: "01", title: "Captura", desc: "Recibe el evento de verificación desde tu proveedor KYC y lo normaliza en un payload estructurado.", input: "Evento (KYC / edad / interacción)", output: "Payload normalizado" },
-      { icon: Lock, step: "02", title: "Certifica", desc: "Genera automáticamente una prueba criptográfica con sellado de tiempo y registro inmutable.", input: "Payload normalizado", output: "Hash + sellado de tiempo + registro inmutable" },
+      { icon: Lock, step: "02", title: "Certifica", desc: "Genera una huella criptográfica y datos de certificación asíncronos.", input: "Payload normalizado", output: "Huella + sellado de tiempo + datos de certificación" },
       { icon: Search, step: "03", title: "Verifica / Audita", desc: "Consulta el verificador público o exporta la evidencia completa para cualquier auditoría.", input: "Evidence Receipt", output: "Verificación pública + export auditoría" },
     ],
     receiptStatuses: {
@@ -56,7 +56,7 @@ const receipt = await ic.evidence.create({
   metadata: { documentType: 'passport' }
 });
 
-// receipt.hash → sha256:a1b2c3d4…
+// receipt.hash → <CRYPTOGRAPHIC_FINGERPRINT>
 // receipt.timestamp → ISO 8601
 // receipt.verifyUrl → https://verify.ic…`;
 
@@ -177,8 +177,8 @@ const HowItWorks = () => {
                 <AnimatePresence mode="wait">
                   <motion.div key={currentStatus} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.35 }}>
                     {currentStatus === "received" && (<><div>status: <span className="text-yellow-400">pending</span></div><div>integrity: <span className="text-primary-foreground/40">awaiting…</span></div></>)}
-                    {currentStatus === "sealed" && (<><div>integrity: <span className="text-primary-foreground/70">sha256:a1b2c3…</span></div><div>status: <span className="text-primary">sealed</span></div></>)}
-                    {currentStatus === "verified" && (<><div>integrity: <span className="text-primary-foreground/70">sha256:a1b2c3…</span></div><div>status: <span className="text-green-400">verified</span></div><div>verifyUrl: <span className="text-primary-foreground/70">https://verify.ic…</span></div></>)}
+                    {currentStatus === "sealed" && (<><div>integrity: <span className="text-primary-foreground/70">&lt;CRYPTOGRAPHIC_FINGERPRINT&gt;</span></div><div>status: <span className="text-primary">sealed</span></div></>)}
+                    {currentStatus === "verified" && (<><div>integrity: <span className="text-primary-foreground/70">&lt;CRYPTOGRAPHIC_FINGERPRINT&gt;</span></div><div>status: <span className="text-green-400">verified</span></div><div>verifyUrl: <span className="text-primary-foreground/70">https://verify.ic…</span></div></>)}
                   </motion.div>
                 </AnimatePresence>
               </div>

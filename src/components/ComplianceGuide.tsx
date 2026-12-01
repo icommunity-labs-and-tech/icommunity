@@ -135,7 +135,7 @@ const ComplianceGuide = () => {
   return (
     <section id="guia" className="ic-container mt-20">
       <div className="ic-card max-w-3xl mx-auto">
-        <p className="text-xs font-mono uppercase tracking-widest text-primary/80 mb-2 inline-flex items-center gap-2">
+        <p className="text-xs font-mono uppercase tracking-widest text-primary mb-2 inline-flex items-center gap-2">
           <Sparkles className="w-3.5 h-3.5" />
           {t.kicker}
         </p>

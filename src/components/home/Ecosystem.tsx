@@ -209,7 +209,7 @@ const Ecosystem = () => {
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="text-center text-base md:text-lg text-muted-foreground/80 font-medium mt-16 max-w-2xl mx-auto"
+          className="text-center text-base md:text-lg text-muted-foreground font-medium mt-16 max-w-2xl mx-auto"
         >
           {t.bottom}
         </motion.p>

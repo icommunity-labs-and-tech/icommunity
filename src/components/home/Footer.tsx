@@ -171,7 +171,12 @@ const Footer = ({ onOpenModal }: { onOpenModal?: () => void }) => {
         </div>
         <div className="border-t border-white/[0.06] pt-8 pb-8">
           <p className="text-[10px] text-primary-foreground/75 uppercase tracking-widest text-center mb-5">{t.coFunded}</p>
-          <div className="flex flex-nowrap items-center justify-center gap-6 md:gap-12 overflow-x-auto">
+          <div
+            className="flex flex-nowrap items-center justify-center gap-6 md:gap-12 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            role="group"
+            aria-label={t.coFunded}
+            tabIndex={0}
+          >
             <img src={logoCdti} alt={t.cdtiAlt} className="h-10 md:h-14 rounded bg-white/90 px-3 py-1.5" />
             <img src={logoEnisa} alt="ENISA logo" className="h-10 md:h-14 rounded bg-white/90 px-3 py-1.5" />
             <img src={logoFeder} alt={t.federAlt} className="h-10 md:h-14 rounded bg-white/90 px-3 py-1.5" />

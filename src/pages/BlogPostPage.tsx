@@ -111,13 +111,13 @@ const BlogPostPage = () => {
 
           {related.length > 0 && (
             <div className="!mt-14">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground/60 mb-5">
+              <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-5">
                 {lang === "es" ? "Seguir leyendo" : "Keep reading"}
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
                 {related.map((p) => (
                   <div key={p.slug} className="ic-card flex flex-col gap-3">
-                    <time dateTime={p.date} className="text-xs text-muted-foreground/60">{formatDate(p.date, lang)}</time>
+                    <time dateTime={p.date} className="text-xs text-muted-foreground">{formatDate(p.date, lang)}</time>
                     <h4 className="text-base font-semibold text-foreground leading-snug">
                       <Link to={`/blog/${p.slug}`} className="hover:text-primary transition-colors">{p.title[lang]}</Link>
                     </h4>

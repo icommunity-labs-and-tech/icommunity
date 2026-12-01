@@ -24,11 +24,11 @@ const texts = {
     eventsLabel: "events",
     evidenceLabel: "evidence",
     coreTitle: "iBS · iCommunity Trust Layer",
-    coreDesc: "Independent cryptographic layer with timestamp sealing and verifiable integrity",
-    coreBadges: ["SHA-512 Hash", "Timestamp", "Immutable Record", "Traceable Evidence"],
-    netTitle: "Distributed Certification Network",
-    netDesc: "Cryptographic anchoring and external timestamp sealing",
-    netBadges: ["Blockchain anchor", "External TSA"],
+    coreDesc: "Enterprise API for cryptographic fingerprints, timestamps and traceable evidence",
+    coreBadges: ["Cryptographic fingerprint", "Timestamp", "Evidence record", "Traceable events"],
+    netTitle: "Blockchain certification data",
+    netDesc: "Certification hash, network and timestamp where available",
+    netBadges: ["Blockchain anchor", "Certification data"],
   },
   es: {
     badge: "CÓMO FUNCIONA",
@@ -47,11 +47,11 @@ const texts = {
     eventsLabel: "eventos",
     evidenceLabel: "evidencia",
     coreTitle: "iBS · iCommunity Trust Layer",
-    coreDesc: "Capa criptográfica independiente con sellado temporal e integridad verificable",
-    coreBadges: ["Hash SHA-512", "Sellado de tiempo", "Registro inmutable", "Evidencia trazable"],
-    netTitle: "Red de Certificación Distribuida",
-    netDesc: "Anclaje criptográfico y sellado temporal externo",
-    netBadges: ["Anclaje blockchain", "TSA externa"],
+    coreDesc: "API empresarial para huellas criptográficas, sellado de tiempo y evidencia trazable",
+    coreBadges: ["Huella criptográfica", "Sellado de tiempo", "Registro de evidencia", "Eventos trazables"],
+    netTitle: "Datos de certificación blockchain",
+    netDesc: "Hash de certificación, red y sellado de tiempo cuando estén disponibles",
+    netBadges: ["Anclaje blockchain", "Datos de certificación"],
   },
 };
 
@@ -72,7 +72,7 @@ const TrustArchitecture = () => {
       <div className="ic-container">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6 }} className="text-center mb-16">
           <div className="inline-flex items-center rounded-full border border-border bg-accent px-3.5 py-1 mb-5">
-            <span className="text-[12px] font-medium tracking-widest text-muted-foreground uppercase">{t.badge}</span>
+            <span className="text-[12px] font-medium tracking-widest text-foreground uppercase">{t.badge}</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4 max-w-2xl mx-auto" dangerouslySetInnerHTML={{ __html: t.title.replace("<span>", '<span class="text-primary">').replace("</span>", "</span>") }} />
           <p className="text-muted-foreground text-lg max-w-4xl mx-auto">{t.subtitle}</p>
@@ -111,7 +111,7 @@ const TrustArchitecture = () => {
             <p className="text-xs text-muted-foreground mb-4 max-w-[220px] mx-auto">{t.coreDesc}</p>
             <div className="flex flex-wrap justify-center gap-2">
               {t.coreBadges.map((b) => (
-                <span key={b} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 text-xs font-mono text-primary"><span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />{b}</span>
+                <span key={b} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-primary/10 text-xs font-mono text-foreground"><span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />{b}</span>
               ))}
             </div>
             <div className="mx-auto mt-4 w-px h-6 bg-border relative overflow-visible">
@@ -122,7 +122,7 @@ const TrustArchitecture = () => {
               <p className="text-[12px] text-muted-foreground mb-2 max-w-[200px] mx-auto">{t.netDesc}</p>
               <div className="flex flex-wrap justify-center gap-1.5">
                 {t.netBadges.map((b) => (
-                  <span key={b} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-accent text-[10px] font-mono text-muted-foreground"><span className="w-1 h-1 rounded-full bg-primary/60" />{b}</span>
+                  <span key={b} className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-accent text-[10px] font-mono text-foreground"><span className="w-1 h-1 rounded-full bg-primary/60" />{b}</span>
                 ))}
               </div>
             </div>

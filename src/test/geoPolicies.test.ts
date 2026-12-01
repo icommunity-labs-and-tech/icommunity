@@ -50,4 +50,31 @@ describe("GEO Phase 1 entity and crawler rules", () => {
     expect(LEGACY_INTERNAL_REDIRECTS["/sobre-nosotros/"]).toBe("/empresa");
     expect(LEGACY_INTERNAL_REDIRECTS["/en/privacy-policy/"]).toBe("/legal");
   });
+
+  it("uses neutral cryptographic fingerprint wording where no hash algorithm is owner-confirmed", () => {
+    const files = [
+      "src/components/home/Hero.tsx",
+      "src/components/home/HowItWorks.tsx",
+      "src/components/home/TrustArchitecture.tsx",
+      "src/components/home/Security.tsx",
+    ];
+    for (const file of files) {
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/sha-?(?:256|512)/i);
+    }
+    expect(readFileSync(files[0], "utf8")).toContain("CRYPTOGRAPHIC_FINGERPRINT");
+  });
+
+  it("does not present unconfirmed home retention, external TSA or automatic-compliance guarantees", () => {
+    const files = [
+      "src/components/home/StructuralProblem.tsx",
+      "src/components/home/TrustArchitecture.tsx",
+      "src/components/home/Security.tsx",
+      "src/components/home/Segments.tsx",
+      "src/components/home/WhyICommunity.tsx",
+    ];
+    for (const file of files) {
+      const source = readFileSync(file, "utf8");
+      expect(source, file).not.toMatch(/External TSA|TSA externa|Retention controls compliant|Controles de retención conformes|Automatic audit|Auditoría automática|Continuous compliance|Cumplimiento continuo/);
+    }
+  });
 });

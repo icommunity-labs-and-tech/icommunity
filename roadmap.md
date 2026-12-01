@@ -28,3 +28,12 @@
 - [x] Validate existing tests, isolated static output and preview across bilingual desktop/mobile flows without submissions.
 - [x] Fix only clear low-risk defects; document approval-required issues and production validation limits.
 - [x] Deliver GEO_PREPRODUCTION_REVIEW.md with severity, release checklist and GO/NO-GO; stop without deployment.
+
+# Pre-release remediation and Phase 4 authority kit
+
+- [x] Audit and fix low-risk accessibility defects on the older home, blog and resource index without redesign.
+- [x] Replace unconfirmed hash-algorithm illustrations with neutral cryptographic-fingerprint wording; preserve owner approval gates for commercial and legal facts.
+- [x] Recheck iBS technical/legal claims and provide a concrete Spanish-indexing migration assessment without implementing locale changes.
+- [x] Run permitted tests, preview checks and platform diagnostics; distinguish isolated prerender from production-artifact verification.
+- [x] Prepare a concise release checklist with owner decisions and GO/NO-GO, plus a bilingual Phase 4 external-authority kit with no external submissions.
+- [x] Stop for owner review without publishing or deploying.

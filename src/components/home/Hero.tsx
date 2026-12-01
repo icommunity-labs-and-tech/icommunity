@@ -22,10 +22,11 @@ const texts = {
     cta2: "View architecture",
     steps: [
       { step: "1", title: "Event", desc: "KYC verification completed" },
-      { step: "2", title: "Certification", desc: "Hash + timestamp + immutable record" },
-      { step: "3", title: "Evidence", desc: "Verifiable and auditable receipt" },
+      { step: "2", title: "Certification", desc: "Cryptographic fingerprint + timestamp + certification data" },
+      { step: "3", title: "Evidence", desc: "Verifiable data for audit workflows" },
     ],
-    receiptLabel: "Evidence Receipt",
+    receiptLabel: "Illustrative evidence data",
+    receiptStatus: "Asynchronous certification",
     madridAlt: "Madrid City Council",
     madridText: "iCommunity powers document traceability in public procurement processes for the Madrid City Council",
   },
@@ -38,10 +39,11 @@ const texts = {
     cta2: "Ver arquitectura",
     steps: [
       { step: "1", title: "Evento", desc: "Verificación KYC completada" },
-      { step: "2", title: "Certificación", desc: "Hash + sellado de tiempo + registro inmutable" },
-      { step: "3", title: "Evidencia", desc: "Recibo verificable y auditable" },
+      { step: "2", title: "Certificación", desc: "Huella criptográfica + sellado de tiempo + datos de certificación" },
+      { step: "3", title: "Evidencia", desc: "Datos verificables para flujos de auditoría" },
     ],
-    receiptLabel: "Recibo de Evidencia",
+    receiptLabel: "Datos de evidencia ilustrativos",
+    receiptStatus: "Certificación asíncrona",
     madridAlt: "Ayuntamiento de Madrid",
     madridText: "iCommunity impulsa la trazabilidad documental en procesos de contratación pública del Ayuntamiento de Madrid",
   },
@@ -139,7 +141,7 @@ const Hero = ({ onOpenModal }: { onOpenModal?: () => void }) => {
             transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
             className="hidden lg:block"
           >
-            <HeroDiagram steps={t.steps} receiptLabel={t.receiptLabel} madridAlt={t.madridAlt} madridText={t.madridText} />
+            <HeroDiagram steps={t.steps} receiptLabel={t.receiptLabel} receiptStatus={t.receiptStatus} madridAlt={t.madridAlt} madridText={t.madridText} />
           </motion.div>
         </div>
       </div>
@@ -147,10 +149,7 @@ const Hero = ({ onOpenModal }: { onOpenModal?: () => void }) => {
   );
 };
 
-const HeroDiagram = ({ steps, receiptLabel, madridAlt, madridText }: { steps: { step: string; title: string; desc: string }[]; receiptLabel: string; madridAlt: string; madridText: string }) => {
-  const now = new Date();
-  const ts = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-${String(now.getUTCDate()).padStart(2, "0")}T${String(now.getUTCHours()).padStart(2, "0")}:${String(now.getUTCMinutes()).padStart(2, "0")}:${String(now.getUTCSeconds()).padStart(2, "0")}Z`;
-
+const HeroDiagram = ({ steps, receiptLabel, receiptStatus, madridAlt, madridText }: { steps: { step: string; title: string; desc: string }[]; receiptLabel: string; receiptStatus: string; madridAlt: string; madridText: string }) => {
   return (
     <div className="relative">
       <div className="rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 backdrop-blur-md p-8 shadow-lg shadow-black/20">
@@ -181,22 +180,22 @@ const HeroDiagram = ({ steps, receiptLabel, madridAlt, madridText }: { steps: { 
               <span className="text-xs font-mono text-primary-foreground/80 font-medium">{receiptLabel}</span>
             </div>
             <div className="space-y-1.5 font-mono text-[12px] text-primary-foreground/70">
-              <div><span className="font-bold text-primary-foreground">event_type:</span> kyc_verification</div>
+              <div><span className="font-bold text-primary-foreground">event:</span> &lt;EVENT_TYPE&gt;</div>
               <motion.div
                 animate={{ opacity: [1, 0.3, 1] }}
                 transition={{ duration: 6, ease: "easeInOut", repeat: Infinity }}
               >
-                <span className="font-bold text-primary-foreground">timestamp:</span> {ts}
+                <span className="font-bold text-primary-foreground">timestamp:</span> &lt;CERTIFICATION_TIMESTAMP&gt;
               </motion.div>
-              <div><span className="font-bold text-primary-foreground">integrity:</span> sha256:a1b2c3…</div>
+              <div><span className="font-bold text-primary-foreground">fingerprint:</span> &lt;CRYPTOGRAPHIC_FINGERPRINT&gt;</div>
               <div>
-                <span className="font-bold text-primary-foreground">status:</span>{" "}
+                <span className="font-bold text-primary-foreground">certification:</span>{" "}
                 <motion.span
-                  className="text-green-400 inline-block"
+                  className="text-primary-foreground inline-block"
                   animate={{ opacity: [1, 0.5, 1] }}
                   transition={{ duration: 3, ease: "easeInOut", repeat: Infinity, delay: 1 }}
                 >
-                  verified
+                  {receiptStatus}
                 </motion.span>
               </div>
             </div>
