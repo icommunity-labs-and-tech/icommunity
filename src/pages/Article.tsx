@@ -154,13 +154,13 @@ const ArticlePage = () => {
           </div>
 
           <div className="mt-14">
-            <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground/60 mb-5">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-5">
               {lang === "es" ? "Seguir leyendo" : "Keep reading"}
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
               {related.map((a) => (
                 <article key={a.slug} className="ic-card flex flex-col gap-3">
-                  <span className="font-mono uppercase tracking-widest text-xs text-primary/80">{a.category[lang]}</span>
+                  <span className="font-mono uppercase tracking-widest text-xs text-accent-foreground">{a.category[lang]}</span>
                   <h4 className="text-base font-semibold text-foreground leading-snug">
                     <Link to={`/recursos/${a.slug}`} className="hover:text-primary transition-colors">
                       {a.title[lang]}

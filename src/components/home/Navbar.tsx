@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown, LogIn } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import logo from "@/assets/logo-blanco-negativo.png";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const solutionsLinks = [
@@ -100,6 +101,7 @@ const Navbar = ({ onOpenModal, solid = false }: { onOpenModal?: () => void; soli
           ? "bg-[rgba(20,25,60,0.65)] backdrop-blur-[12px] border-b border-primary-foreground/10 shadow-lg shadow-black/10"
           : "bg-transparent border-b border-transparent"
       }`}
+      onKeyDown={(event) => { if (event.key === "Escape") { setSolutionsOpen(false); setMobileOpen(false); } }}
       role="navigation"
       aria-label="Main navigation"
     >
@@ -129,16 +131,20 @@ const Navbar = ({ onOpenModal, solid = false }: { onOpenModal?: () => void; soli
               )}
               {idx === 1 && (
                 <div className="relative" ref={dropdownRef}>
-                  <button
+                  <Button
+                    variant="ghost"
+                    aria-expanded={solutionsOpen}
+                    aria-controls="navbar-solutions"
                     onClick={() => setSolutionsOpen(!solutionsOpen)}
-                    className="flex items-center gap-1 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                    className="h-auto p-0 hover:bg-transparent flex items-center gap-1 text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                   >
                     {t.solutions}
                     <ChevronDown className={`w-3.5 h-3.5 transition-transform ${solutionsOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  </Button>
                   <AnimatePresence>
                     {solutionsOpen && (
                       <motion.div
+                        id="navbar-solutions"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
@@ -181,13 +187,13 @@ const Navbar = ({ onOpenModal, solid = false }: { onOpenModal?: () => void; soli
           <div className="flex items-center rounded-full border border-primary-foreground/15 bg-primary-foreground/5 overflow-hidden text-xs font-medium">
             <button
               onClick={() => setLang("en")}
-              className={`px-2.5 py-1 transition-colors ${lang === "en" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/40 hover:text-primary-foreground/60"}`}
+              className={`px-2.5 py-1 transition-colors ${lang === "en" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/75 hover:text-primary-foreground"}`}
             >
               EN
             </button>
             <button
               onClick={() => setLang("es")}
-              className={`px-2.5 py-1 transition-colors ${lang === "es" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/40 hover:text-primary-foreground/60"}`}
+              className={`px-2.5 py-1 transition-colors ${lang === "es" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/75 hover:text-primary-foreground"}`}
             >
               ES
             </button>
@@ -197,35 +203,40 @@ const Navbar = ({ onOpenModal, solid = false }: { onOpenModal?: () => void; soli
           </button>
         </div>
 
-        <button
-          className="lg:hidden p-2 text-primary-foreground"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="lg:hidden text-primary-foreground hover:bg-primary-foreground/10"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Menu"
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        </Button>
       </div>
 
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-[#1b253b]/95 backdrop-blur-md overflow-hidden"
+            className="lg:hidden bg-ic-navy-light/95 backdrop-blur-md overflow-y-auto max-h-[calc(100dvh-4rem)]"
           >
             <div className="ic-container py-4 flex flex-col gap-3">
               {/* Mobile language toggle */}
               <div className="flex items-center gap-2 pb-2 border-b border-primary-foreground/10 mb-1">
                 <button
                   onClick={() => setLang("en")}
-                  className={`text-xs font-medium px-2 py-1 rounded ${lang === "en" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/40"}`}
+                  className={`text-xs font-medium px-2 py-1 rounded ${lang === "en" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/75"}`}
                 >
                   EN
                 </button>
                 <button
                   onClick={() => setLang("es")}
-                  className={`text-xs font-medium px-2 py-1 rounded ${lang === "es" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/40"}`}
+                  className={`text-xs font-medium px-2 py-1 rounded ${lang === "es" ? "text-primary-foreground bg-primary-foreground/10" : "text-primary-foreground/75"}`}
                 >
                   ES
                 </button>
@@ -251,7 +262,7 @@ const Navbar = ({ onOpenModal, solid = false }: { onOpenModal?: () => void; soli
                   </a>
                 )
               ))}
-              <div className="text-xs font-medium text-primary-foreground/40 uppercase tracking-wide pt-2">{t.solutions}</div>
+              <div className="text-xs font-medium text-primary-foreground/75 uppercase tracking-wide pt-2">{t.solutions}</div>
               {solutionsLinks.map((s) => (
                 <a
                   key={s.label}

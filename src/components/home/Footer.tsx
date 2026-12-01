@@ -6,6 +6,7 @@ import logoFeder from "@/assets/logo-feder.png";
 import logoUE from "@/assets/logo-cofinanciado-ue.png";
 import logoCdti from "@/assets/logo-cdti.jpg";
 import logoEnisa from "@/assets/logo-enisa.jpg";
+import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const solutionsLinks = [
@@ -107,24 +108,27 @@ const Footer = ({ onOpenModal }: { onOpenModal?: () => void }) => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
           {t.columns.map((col) => (
             <div key={col.title}>
-              <h4 className="text-sm font-semibold text-white/70 mb-4">{col.title}</h4>
+              <h4 className="text-sm font-semibold text-primary-foreground/80 mb-4">{col.title}</h4>
               <ul className="space-y-2.5">
                 {col.links.map((link) => {
                   if (link.isSolutionsDropdown) {
                     return (
                       <li key={link.label}>
-                        <button
+                        <Button
+                          variant="link"
+                          aria-expanded={solOpen}
+                          aria-controls="footer-solutions"
                           onClick={() => setSolOpen(!solOpen)}
-                          className="flex items-center gap-1 text-sm text-white/30 hover:text-white/60 transition-colors"
+                          className="h-auto p-0 font-normal flex items-center gap-1 text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors"
                         >
                           {link.label}
                           <ChevronDown className={`w-3 h-3 transition-transform ${solOpen ? "rotate-180" : ""}`} />
-                        </button>
+                        </Button>
                         {solOpen && (
-                          <ul className="mt-1.5 ml-3 space-y-1.5">
+                          <ul id="footer-solutions" className="mt-1.5 ml-3 space-y-1.5">
                             {solutionsLinks.map((s) => (
                               <li key={s.label}>
-                                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sm text-white/30 hover:text-white/60 transition-colors">
+                                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors">
                                   {s.label}
                                 </a>
                               </li>
@@ -135,27 +139,29 @@ const Footer = ({ onOpenModal }: { onOpenModal?: () => void }) => {
                     );
                   }
                   if (link.anchor) {
+                    const anchor = link.anchor;
                     return (
                       <li key={link.label}>
-                        <button
-                          onClick={() => handleAnchorClick(link.anchor!)}
-                          className="text-sm text-white/30 hover:text-white/60 transition-colors"
+                        <Button
+                          variant="link"
+                          onClick={() => handleAnchorClick(anchor)}
+                          className="h-auto p-0 font-normal text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors"
                         >
                           {link.label}
-                        </button>
+                        </Button>
                       </li>
                     );
                   }
                   if (link.route) {
                     return (
                       <li key={link.label}>
-                        <Link to={link.route} className="text-sm text-white/30 hover:text-white/60 transition-colors">{link.label}</Link>
+                        <Link to={link.route} className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors">{link.label}</Link>
                       </li>
                     );
                   }
                   return (
                     <li key={link.label}>
-                      <a href={link.href ?? "#"} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-sm text-white/30 hover:text-white/60 transition-colors">{link.label}</a>
+                      <a href={link.href ?? "#"} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-sm text-primary-foreground/75 hover:text-primary-foreground transition-colors">{link.label}</a>
                     </li>
                   );
                 })}
@@ -164,7 +170,7 @@ const Footer = ({ onOpenModal }: { onOpenModal?: () => void }) => {
           ))}
         </div>
         <div className="border-t border-white/[0.06] pt-8 pb-8">
-          <p className="text-[10px] text-white/25 uppercase tracking-widest text-center mb-5">{t.coFunded}</p>
+          <p className="text-[10px] text-primary-foreground/75 uppercase tracking-widest text-center mb-5">{t.coFunded}</p>
           <div className="flex flex-nowrap items-center justify-center gap-6 md:gap-12 overflow-x-auto">
             <img src={logoCdti} alt={t.cdtiAlt} className="h-10 md:h-14 rounded bg-white/90 px-3 py-1.5" />
             <img src={logoEnisa} alt="ENISA logo" className="h-10 md:h-14 rounded bg-white/90 px-3 py-1.5" />
@@ -179,13 +185,13 @@ const Footer = ({ onOpenModal }: { onOpenModal?: () => void }) => {
               href="https://es.linkedin.com/company/icommunity-baas"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="iCommunity en LinkedIn"
-              className="text-white/30 hover:text-white/60 transition-colors"
+              aria-label={lang === "es" ? "iCommunity en LinkedIn" : "iCommunity on LinkedIn"}
+              className="text-primary-foreground/75 hover:text-primary-foreground transition-colors"
             >
               <Linkedin className="w-5 h-5" />
             </a>
           </div>
-          <p className="text-xs text-white/20">© {new Date().getFullYear()} iCommunity Labs S.L. {t.rights}</p>
+          <p className="text-xs text-primary-foreground/75">© {new Date().getFullYear()} iCommunity Labs S.L. {t.rights}</p>
         </div>
       </div>
     </footer>

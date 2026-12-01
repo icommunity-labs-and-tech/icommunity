@@ -21,3 +21,10 @@
 - [x] Update sitemap, equivalent prerender, llms and accessible resource navigation.
 - [x] Validate tests, static HTML, links and bilingual mobile/desktop flows; document limitations in GEO_PHASE_3_REVIEW.md.
 - [x] Stop for owner review without publishing or deploying.
+
+# Integrated pre-production GEO/SEO QA
+
+- [x] Audit phases 1–3 source, technical facts, language/indexing, entities and discovery policies.
+- [x] Validate existing tests, isolated static output and preview across bilingual desktop/mobile flows without submissions.
+- [x] Fix only clear low-risk defects; document approval-required issues and production validation limits.
+- [x] Deliver GEO_PREPRODUCTION_REVIEW.md with severity, release checklist and GO/NO-GO; stop without deployment.

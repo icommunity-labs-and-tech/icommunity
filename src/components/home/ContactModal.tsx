@@ -108,8 +108,8 @@ const ContactModal = ({ open, onOpenChange, defaultOrgType }: ContactModalProps)
           <div><Label htmlFor="contact-email" className="mb-1.5 block">{t.email}</Label><Input id="contact-email" name="contact-email" type="email" required placeholder={t.emailPh} /></div>
           <div><Label htmlFor="contact-country" className="mb-1.5 block">{t.country}</Label><Input id="contact-country" name="contact-country" required placeholder={t.countryPh} /></div>
           <div>
-            <Label className="mb-1.5 block">{t.orgLabel}</Label>
-            <Select value={orgType} onValueChange={setOrgType} required><SelectTrigger><SelectValue placeholder={t.orgPh} /></SelectTrigger><SelectContent>{t.orgOptions.map((o) => (<SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>))}</SelectContent></Select>
+            <Label htmlFor="contact-org-type" className="mb-1.5 block">{t.orgLabel}</Label>
+            <Select value={orgType} onValueChange={setOrgType} required><SelectTrigger id="contact-org-type"><SelectValue placeholder={t.orgPh} /></SelectTrigger><SelectContent>{t.orgOptions.map((o) => (<SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>))}</SelectContent></Select>
           </div>
           <div><Label htmlFor="contact-message" className="mb-1.5 block">{t.message}</Label><Textarea id="contact-message" name="contact-message" placeholder={t.messagePh} rows={3} /></div>
           <div className="flex items-start gap-2">

@@ -137,7 +137,7 @@ export function seoPrerender(): Plugin {
             .join("") +
           `</ul>`;
         const jsonLd = resourceSchemas(a);
-        write(outDir, path, setPrerenderBody(setHead(template, { title: `${a.title.en} — iCommunity`, description: a.description.en, path, type: "article", jsonLd }), body));
+        write(outDir, path, setPrerenderBody(setHead(template, { title: a.title.en, description: a.description.en, path, type: "article", jsonLd }), body));
         count++;
       }
 
@@ -163,7 +163,7 @@ export function seoPrerender(): Plugin {
             publisher: { "@id": `${SITE_URL}/#organization` },
           },
         ];
-        write(outDir, path, setPrerenderBody(setHead(template, { title: `${p.title[l]} — iCommunity`, description: p.description[l], path, lang: l, type: "article", jsonLd }), body));
+        write(outDir, path, setPrerenderBody(setHead(template, { title: p.title[l], description: p.description[l], path, lang: l, type: "article", jsonLd }), body));
         count++;
       }
 

@@ -15,8 +15,8 @@ export const TRUST_METADATA = {
     es: { title: "iCommunity Digital Trust Infrastructure | API iBS", description: "iCommunity Digital Trust Infrastructure: API empresarial iBS de evidencia blockchain, hashing, sellado de tiempo, integridad de datos y trazabilidad para auditorías." },
   },
   "/soluciones": {
-    en: { title: "Solutions: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile and Musicdibs: product traceability, AI data governance, document certification AI music creation, rights registration and distribution on iCommunity infrastructure." },
-    es: { title: "Soluciones: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile y Musicdibs: trazabilidad de productos, gobernanza de datos para IA, certificación documental creación musical con IA, registro y distribución con iCommunity." },
+    en: { title: "Solutions: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile and Musicdibs: product traceability, AI data governance, document certification, AI music creation, rights registration and distribution on iCommunity infrastructure." },
+    es: { title: "Soluciones: CertyPass, Privaro, Certyfile, Musicdibs", description: "CertyPass, Privaro, Certyfile y Musicdibs: trazabilidad de productos, gobernanza de datos para IA, certificación documental, creación musical con IA, registro y distribución con iCommunity." },
   },
   "/empresa": {
     en: { title: "About iCommunity | Digital Trust Infrastructure", description: "Meet iCommunity, a Spain-based European provider of Digital Trust Infrastructure and the iBS enterprise Blockchain Evidence API for integrity and traceability." },

@@ -76,6 +76,31 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://icommunity.io/recursos/certificar-archivos-texto-api-blockchain</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/sellado-blockchain-vs-cualificado</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/flujos-evidencia-auditoria-asincrona</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/kyc-kyb-vincular-identidad-evidencia</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://icommunity.io/recursos/infraestructura-blockchain-espana-evaluacion</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://icommunity.io/recursos/casos-de-uso-blockchain</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -451,31 +476,6 @@
     <loc>https://icommunity.io/blog/redes-centralizadas-vs-distribuidas</loc>
     <lastmod>2019-01-07</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://icommunity.io/recursos/certificar-archivos-texto-api-blockchain</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://icommunity.io/recursos/sellado-blockchain-vs-cualificado</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://icommunity.io/recursos/flujos-evidencia-auditoria-asincrona</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://icommunity.io/recursos/kyc-kyb-vincular-identidad-evidencia</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://icommunity.io/recursos/infraestructura-blockchain-espana-evaluacion</loc>
-    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>

@@ -192,8 +192,8 @@ const Empresa = () => {
             </div>
             <div><Label htmlFor="emp-country" className="mb-1.5 block text-sm">{t.country}</Label><Input id="emp-country" name="emp-country" required placeholder={t.countryPh} maxLength={100} /></div>
             <div>
-              <Label className="mb-1.5 block text-sm">{t.interest}</Label>
-              <Select value={interest} onValueChange={setInterest} required><SelectTrigger><SelectValue placeholder={t.interestPh} /></SelectTrigger><SelectContent>{t.interestOptions.map((opt) => (<SelectItem key={opt} value={opt}>{opt}</SelectItem>))}</SelectContent></Select>
+              <Label htmlFor="emp-interest" className="mb-1.5 block text-sm">{t.interest}</Label>
+              <Select value={interest} onValueChange={setInterest} required><SelectTrigger id="emp-interest"><SelectValue placeholder={t.interestPh} /></SelectTrigger><SelectContent>{t.interestOptions.map((opt) => (<SelectItem key={opt} value={opt}>{opt}</SelectItem>))}</SelectContent></Select>
             </div>
             <div><Label htmlFor="emp-message" className="mb-1.5 block text-sm">{t.message}</Label><Textarea id="emp-message" name="emp-message" placeholder={t.messagePh} rows={4} maxLength={1000} /></div>
              <div className="flex justify-center">

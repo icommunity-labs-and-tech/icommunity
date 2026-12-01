@@ -98,8 +98,8 @@ const Recursos = () => {
             {articles.map((a) => (
               <article key={a.slug} className="ic-card flex flex-col gap-4">
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="font-mono uppercase tracking-widest text-primary/80">{a.category[lang]}</span>
-                  {a.date && <span className="text-muted-foreground/60">{formatDate(a.date, lang)}</span>}
+                  <span className="font-mono uppercase tracking-widest text-accent-foreground">{a.category[lang]}</span>
+                  {a.date && <span className="text-muted-foreground">{formatDate(a.date, lang)}</span>}
                 </div>
                 <h2 className="text-lg font-semibold text-foreground leading-snug">
                   <Link to={`/recursos/${a.slug}`} className="hover:text-primary transition-colors">
@@ -108,7 +108,7 @@ const Recursos = () => {
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed flex-1">{a.description[lang]}</p>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/70">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
                     <Clock className="w-3.5 h-3.5" />
                     {a.readingMinutes} {t.min}
                   </span>
